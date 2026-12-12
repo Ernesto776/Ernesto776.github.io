@@ -3,7 +3,10 @@
  */
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { resolveSafeAssetPath } from '../vite-plugins/localGamesPlugin';
+import {
+    buildDemoRoutes,
+    resolveSafeAssetPath
+} from '../vite-plugins/localGamesPlugin';
 
 describe('localGamesPlugin Path Safety', () => {
     const rootDir = path.resolve('/srv/games/try-harder');
@@ -40,5 +43,20 @@ describe('localGamesPlugin Path Safety', () => {
         expect(
             resolveSafeAssetPath(rootDir, '/%E0%A4%A')
         ).toBeNull();
+    });
+
+    it('builds demo routes for Try Harder and Writing Assistant', () => {
+        const routes = buildDemoRoutes({
+            tryHarderDir: '/tmp/try-harder',
+            writingAssistantDir: '/tmp/writing-assistant'
+        });
+
+        expect(routes).toEqual([
+            { mountPath: '/games/try-harder', dir: '/tmp/try-harder' },
+            {
+                mountPath: '/demos/writing-assistant',
+                dir: '/tmp/writing-assistant'
+            }
+        ]);
     });
 });

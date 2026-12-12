@@ -8,11 +8,40 @@ import {
     ChevronDown,
     ChevronUp,
     ExternalLink,
+    FileCheck2,
     Gamepad2,
     Sparkles
 } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 import { openInNewWindow } from '../utils/windowLauncher';
+
+const DEMO_LAUNCHERS = {
+    game: {
+        icon: Gamepad2,
+        defaultLabel: 'Play Game',
+        buttonClass:
+            'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
+            'to-purple-600 hover:from-indigo-500 hover:to-purple-500 ' +
+            'shadow-md shadow-indigo-600/25 text-white text-xs ' +
+            'font-medium flex items-center justify-center gap-1.5 ' +
+            'transition-all'
+    },
+    interactive: {
+        icon: FileCheck2,
+        defaultLabel: 'Try Interactive Demo',
+        buttonClass:
+            'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
+            'to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 ' +
+            'shadow-md shadow-indigo-600/25 text-white text-xs ' +
+            'font-medium flex items-center justify-center gap-1.5 ' +
+            'transition-all'
+    }
+};
+
+const DEFAULT_LINK_CLASS =
+    'flex-1 py-2 px-3 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 ' +
+    'text-white text-xs font-medium flex items-center justify-center ' +
+    'gap-1.5 transition-colors';
 
 // Renders an individual project card with expandable architecture highlights
 export default function ProjectCard({ project }) {
@@ -26,33 +55,35 @@ export default function ProjectCard({ project }) {
         demoLabel,
         demoType,
         demoWindowName,
+        demoWindowOptions,
         githubUrl,
         featured,
         stats,
         highlights
     } = project;
 
-    const isGameDemo = demoType === 'game';
-    const actionLabel = demoLabel || 'Explore Repo';
-    const primaryLinkClass = isGameDemo
-        ? 'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
-            'to-purple-600 hover:from-indigo-500 hover:to-purple-500 ' +
-            'shadow-md shadow-indigo-600/25 text-white text-xs ' +
-            'font-medium flex items-center justify-center gap-1.5 ' +
-            'transition-all'
-        : 'flex-1 py-2 px-3 rounded-lg bg-indigo-600/80 ' +
-            'hover:bg-indigo-600 text-white text-xs font-medium flex ' +
-            'items-center justify-center gap-1.5 transition-colors';
+    const launcher = DEMO_LAUNCHERS[demoType];
+    const LauncherIcon = launcher ? launcher.icon : null;
+    const actionLabel =
+        demoLabel || (launcher ? launcher.defaultLabel : 'Explore Repo');
+    const primaryLinkClass = launcher
+        ? launcher.buttonClass
+        : DEFAULT_LINK_CLASS;
 
     // Toggles visibility of the architecture highlights bullet list
     const toggleHighlights = () => {
         setShowHighlights((prev) => !prev);
     };
 
-    // Opens playable game demos in a centered dedicated browser window
+    // Opens interactive demos in a centered dedicated browser window
     const handlePrimaryAction = (event) => {
-        if (isGameDemo) {
-            openInNewWindow(event, demoUrl, demoWindowName);
+        if (launcher) {
+            openInNewWindow(
+                event,
+                demoUrl,
+                demoWindowName,
+                demoWindowOptions
+            );
         }
     };
 
@@ -164,9 +195,9 @@ export default function ProjectCard({ project }) {
                             onClick={handlePrimaryAction}
                             className={primaryLinkClass}
                         >
-                            {isGameDemo ? (
+                            {LauncherIcon ? (
                                 <>
-                                    <Gamepad2 className="w-3.5 h-3.5" />
+                                    <LauncherIcon className="w-3.5 h-3.5" />
                                     <span>{actionLabel}</span>
                                 </>
                             ) : (

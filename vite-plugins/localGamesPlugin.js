@@ -1,5 +1,5 @@
 /*
- * Vite plugin serving locally compiled HTML5 game builds from sibling
+ * Vite plugin serving locally compiled demo builds from sibling
  * repositories during dev and preview without duplicating binaries in git.
  */
 import fs from 'node:fs';
@@ -64,15 +64,15 @@ function getContentType(filePath) {
     return MIME_TYPES[ext] || 'application/octet-stream';
 }
 
-// Creates Express/Connect middleware serving static game assets on GET/HEAD
-function createGameStaticMiddleware(gameBinDir) {
+// Creates Express/Connect middleware serving static demo assets on GET/HEAD
+function createStaticDemoMiddleware(demoDistDir) {
     return (req, res, next) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') {
             next();
             return;
         }
 
-        const safePath = resolveSafeAssetPath(gameBinDir, req.url || '/');
+        const safePath = resolveSafeAssetPath(demoDistDir, req.url || '/');
         if (!safePath) {
             res.statusCode = 403;
             res.end('Forbidden');
@@ -114,29 +114,60 @@ function createGameStaticMiddleware(gameBinDir) {
     };
 }
 
-// Registers local game static middleware on both Vite dev and preview servers
-export default function localGamesPlugin(options = {}) {
-    const gameBinDir =
-        options.tryHarderDir ||
-        process.env.TRY_HARDER_HTML5_DIR ||
-        path.resolve(
-            process.cwd(),
-            '..',
-            'Try-Harder-restoration-project',
-            'export',
-            'html5',
-            'bin'
-        );
+// Builds the configured local mount table for sibling demo repositories
+export function buildDemoRoutes(options = {}) {
+    return [
+        {
+            mountPath: '/games/try-harder',
+            dir:
+                options.tryHarderDir ||
+                process.env.TRY_HARDER_HTML5_DIR ||
+                path.resolve(
+                    process.cwd(),
+                    '..',
+                    'Try-Harder-restoration-project',
+                    'export',
+                    'html5',
+                    'bin'
+                )
+        },
+        {
+            mountPath: '/demos/writing-assistant',
+            dir:
+                options.writingAssistantDir ||
+                process.env.WRITING_ASSISTANT_DIR ||
+                path.resolve(
+                    process.cwd(),
+                    '..',
+                    'Microsoft-grammar-spellcheck',
+                    'frontend',
+                    'dist'
+                )
+        }
+    ];
+}
 
-    const middleware = createGameStaticMiddleware(gameBinDir);
+// Mounts every configured demo route onto a Vite dev or preview server
+function mountDemoRoutes(server, routes) {
+    routes.forEach((route) => {
+        server.middlewares.use(
+            route.mountPath,
+            createStaticDemoMiddleware(route.dir)
+        );
+    });
+}
+
+// Registers local demo static middleware on Vite dev and preview servers
+export default function localGamesPlugin(options = {}) {
+    const routes = buildDemoRoutes(options);
 
     return {
         name: 'local-games-middleware',
         configureServer(server) {
-            server.middlewares.use('/games/try-harder', middleware);
+            mountDemoRoutes(server, routes);
         },
         configurePreviewServer(server) {
-            server.middlewares.use('/games/try-harder', middleware);
+            mountDemoRoutes(server, routes);
         }
     };
 }

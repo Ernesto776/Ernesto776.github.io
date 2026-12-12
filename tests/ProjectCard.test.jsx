@@ -118,4 +118,38 @@ describe('ProjectCard Component', () => {
         );
         expect(mockPopup.focus).toHaveBeenCalledTimes(1);
     });
+
+    it('renders Try Interactive Demo CTA and custom popup size', () => {
+        const mockPopup = { opener: window, focus: vi.fn() };
+        openSpy = vi.spyOn(window, 'open').mockReturnValue(mockPopup);
+
+        const interactiveProject = {
+            ...mockProject,
+            id: 'writing-assistant-test',
+            demoUrl: './play-writing-assistant.html',
+            demoLabel: 'Try Interactive Demo',
+            demoType: 'interactive',
+            demoWindowName: 'WritingAssistantDemoWindow',
+            demoWindowOptions: { width: 1240, height: 820 }
+        };
+
+        render(<ProjectCard project={interactiveProject} />);
+        const demoLink = screen
+            .getByText('Try Interactive Demo')
+            .closest('a');
+
+        expect(demoLink).toHaveAttribute(
+            'href',
+            './play-writing-assistant.html'
+        );
+        expect(demoLink).toHaveAttribute('target', '_blank');
+
+        fireEvent.click(demoLink);
+        expect(openSpy).toHaveBeenCalledWith(
+            './play-writing-assistant.html',
+            'WritingAssistantDemoWindow',
+            expect.stringContaining('width=1240,height=820')
+        );
+        expect(mockPopup.focus).toHaveBeenCalledTimes(1);
+    });
 });

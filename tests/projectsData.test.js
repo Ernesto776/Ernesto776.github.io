@@ -5,7 +5,9 @@ import { describe, it, expect } from 'vitest';
 import {
     PROJECTS,
     CATEGORIES,
-    SKILL_CATEGORIES
+    SKILL_CATEGORIES,
+    TRY_HARDER_CONFIG,
+    WRITING_ASSISTANT_CONFIG
 } from '../src/data/projectsData';
 
 describe('projectsData Integrity', () => {
@@ -39,6 +41,46 @@ describe('projectsData Integrity', () => {
             expect(cat.title).toBeTruthy();
             expect(Array.isArray(cat.skills)).toBe(true);
             expect(cat.skills.length).toBeGreaterThan(0);
+        });
+    });
+
+    it('configures Try Harder with playable HTML5 arcade settings', () => {
+        expect(TRY_HARDER_CONFIG.playerUrl).toBe('./play-try-harder.html');
+        expect(TRY_HARDER_CONFIG.embedUrl).toBe(
+            './games/try-harder/index.html'
+        );
+        expect(TRY_HARDER_CONFIG.branch).toBe('main');
+        expect(TRY_HARDER_CONFIG.controls.length).toBeGreaterThan(0);
+
+        const tryHarder = PROJECTS.find(
+            (proj) => proj.id === 'try-harder-restoration-project'
+        );
+        expect(tryHarder).toBeDefined();
+        expect(tryHarder.demoType).toBe('game');
+        expect(tryHarder.demoLabel).toBe('Play Game');
+        expect(tryHarder.demoUrl).toBe('./play-try-harder.html');
+    });
+
+    it('configures Writing Assistant with interactive demo settings', () => {
+        expect(WRITING_ASSISTANT_CONFIG.playerUrl).toBe(
+            './play-writing-assistant.html'
+        );
+        expect(WRITING_ASSISTANT_CONFIG.embedUrl).toBe(
+            './demos/writing-assistant/index.html'
+        );
+        expect(WRITING_ASSISTANT_CONFIG.branch).toBe('main');
+        expect(WRITING_ASSISTANT_CONFIG.controls.length).toBeGreaterThan(0);
+
+        const writingApp = PROJECTS.find(
+            (proj) => proj.id === 'microsoft-grammar-spellcheck'
+        );
+        expect(writingApp).toBeDefined();
+        expect(writingApp.demoType).toBe('interactive');
+        expect(writingApp.demoLabel).toBe('Try Interactive Demo');
+        expect(writingApp.demoUrl).toBe('./play-writing-assistant.html');
+        expect(writingApp.demoWindowOptions).toEqual({
+            width: 1240,
+            height: 820
         });
     });
 });

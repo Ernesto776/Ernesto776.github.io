@@ -41,4 +41,32 @@ describe('Portfolio App Integration', () => {
             expect.stringContaining('width=1120,height=740')
         );
     });
+
+    it('launches Writing Assistant demo from Systems & Architecture', () => {
+        const mockPopup = { opener: window, focus: vi.fn() };
+        openSpy = vi.spyOn(window, 'open').mockReturnValue(mockPopup);
+
+        render(<App />);
+
+        fireEvent.click(screen.getByText('Systems & Architecture'));
+
+        expect(
+            screen.getByText('Microsoft Word Grammar and Context Add-On')
+        ).toBeInTheDocument();
+
+        const demoLink = screen
+            .getByText('Try Interactive Demo')
+            .closest('a');
+        expect(demoLink).toHaveAttribute(
+            'href',
+            './play-writing-assistant.html'
+        );
+
+        fireEvent.click(demoLink);
+        expect(openSpy).toHaveBeenCalledWith(
+            './play-writing-assistant.html',
+            'WritingAssistantDemoWindow',
+            expect.stringContaining('width=1240,height=820')
+        );
+    });
 });

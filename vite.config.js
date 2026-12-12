@@ -20,6 +20,10 @@ export default defineConfig({
                 playTryHarder: path.resolve(
                         rootDir,
                         'play-try-harder.html'
+                ),
+                playWritingAssistant: path.resolve(
+                        rootDir,
+                        'play-writing-assistant.html'
                 )
             }
         }

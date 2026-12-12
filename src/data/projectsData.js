@@ -13,14 +13,56 @@ export const CATEGORIES = [
 export const TRY_HARDER_CONFIG = {
     title: 'Try Harder',
     branch: 'main',
+    badgeLabel: 'HTML5 • main branch',
     playerUrl: './play-try-harder.html',
     embedUrl: './games/try-harder/index.html',
+    iframeTitle: 'Try Harder HTML5 Game',
+    reloadAriaLabel: 'Reload game',
+    loadingMessage: 'Loading Try Harder HTML5 build...',
+    unavailableTitle: 'HTML5 Game Build Unavailable',
+    unavailableMessage:
+        'The compiled HTML5 bundle could not be loaded. For local ' +
+        'development, run the Lime HTML5 build in ' +
+        'Try-Harder-restoration-project. For live GitHub Pages, configure ' +
+        'TRY_HARDER_REPO_TOKEN in repository secrets.',
+    footerTip:
+        'Click the game once to enable sound; Chrome/Edge/Firefox ' +
+        'recommended for OGG audio.',
     repoUrl: 'https://github.com/Ernesto776/Try-Harder-restoration-project',
     windowName: 'TryHarderGameWindow',
     controls: [
         { keys: 'Space / W / Up / Click', action: 'Jump & Double Jump' },
         { keys: 'Hold Jump', action: 'Glide (when unlocked)' },
         { keys: 'P / Esc', action: 'Pause Menu' }
+    ]
+};
+
+export const WRITING_ASSISTANT_CONFIG = {
+    title: 'Word Grammar & Context Add-On',
+    branch: 'main',
+    badgeLabel: 'React • main branch',
+    playerUrl: './play-writing-assistant.html',
+    embedUrl: './demos/writing-assistant/index.html',
+    iframeTitle: 'Writing Assistant Interactive Showcase',
+    reloadAriaLabel: 'Reload demo',
+    loadingMessage: 'Loading Writing Assistant showcase...',
+    unavailableTitle: 'Writing Assistant Showcase Unavailable',
+    unavailableMessage:
+        'The compiled Writing Assistant bundle could not be loaded. For ' +
+        'local development, run npm run build in ' +
+        'Microsoft-grammar-spellcheck/frontend. For live GitHub Pages, ' +
+        'ensure WRITING_ASSISTANT_REPO_TOKEN (or TRY_HARDER_REPO_TOKEN) ' +
+        'is configured in repository secrets.',
+    footerTip:
+        'Runs offline out-of-the-box with built-in sample essays, or ' +
+        'connect a live FastAPI URL.',
+    repoUrl: 'https://github.com/Ernesto776/Microsoft-grammar-spellcheck',
+    windowName: 'WritingAssistantDemoWindow',
+    windowOptions: { width: 1240, height: 820 },
+    controls: [
+        { keys: 'Sample Presets', action: 'Load Raw Essays Offline' },
+        { keys: 'Click Underline', action: 'Jump to Issue Card' },
+        { keys: 'Server Settings', action: 'Optional Live FastAPI URL' }
     ]
 };
 
@@ -44,20 +86,28 @@ export const PROJECTS = [
             'Python'
         ],
         highlights: [
+            'Interactive browser showcase synced directly from the main ' +
+                'branch via CI/CD with offline sample essays.',
             'Deep Word.js document integration: reads active document text, ' +
-                'intelligently fuzzy-matches sentences, and replaces text in-place.',
-            'Multi-engine analysis facade: pairs LanguageTool with custom syntax ' +
-                'rules and academic citation filters to protect APA/MLA references.',
+                'intelligently fuzzy-matches sentences, and replaces text ' +
+                'in-place.',
+            'Multi-engine analysis facade: pairs LanguageTool with custom ' +
+                'syntax rules and academic citation filters to protect ' +
+                'APA/MLA references.',
             'Dynamic DocumentLexicon profiler: scores candidate suggestions ' +
-                'using Damerau-Levenshtein distance and document vocabulary context.',
+                'using Damerau-Levenshtein distance and document vocabulary ' +
+                'context.',
             'Benchmark-backed reliability: validated with automated essay ' +
                 'evaluation suites for true-positive recall and precision.'
         ],
-        demoUrl: 'https://github.com/Ernesto776/Microsoft-grammar-spellcheck',
-        githubUrl:
-            'https://github.com/Ernesto776/Microsoft-grammar-spellcheck',
+        demoUrl: WRITING_ASSISTANT_CONFIG.playerUrl,
+        demoLabel: 'Try Interactive Demo',
+        demoType: 'interactive',
+        demoWindowName: WRITING_ASSISTANT_CONFIG.windowName,
+        demoWindowOptions: WRITING_ASSISTANT_CONFIG.windowOptions,
+        githubUrl: WRITING_ASSISTANT_CONFIG.repoUrl,
         featured: true,
-        stats: 'Office.js'
+        stats: 'Interactive Demo & Office.js'
     },
     {
         id: 'internship-scraper',

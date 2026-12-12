@@ -7,6 +7,7 @@ on:
   repository_dispatch:
     types:
       - try-harder-updated
+      - writing-assistant-updated
   workflow_dispatch:
 
 permissions:
@@ -104,6 +105,55 @@ jobs:
           mkdir -p dist/games/try-harder
           cp -r .external/try-harder/export/html5/bin/. dist/games/try-harder/
           test -f dist/games/try-harder/index.html && test -f dist/games/try-harder/TryHarder.js
+
+      - name: Check Writing Assistant token availability
+        id: writing_assistant_auth
+        env:
+          TOKEN: ${{ secrets.WRITING_ASSISTANT_REPO_TOKEN || secrets.TRY_HARDER_REPO_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::WRITING_ASSISTANT_REPO_TOKEN (or TRY_HARDER_REPO_TOKEN) is not set; Writing Assistant bundle will be skipped."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Writing Assistant (main)
+        if: steps.writing_assistant_auth.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: Ernesto776/Microsoft-grammar-spellcheck
+          ref: main
+          path: .external/writing-assistant
+          token: ${{ secrets.WRITING_ASSISTANT_REPO_TOKEN || secrets.TRY_HARDER_REPO_TOKEN }}
+          fetch-depth: 1
+
+      - name: Setup Node.js for Writing Assistant
+        if: steps.writing_assistant_auth.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build Writing Assistant frontend
+        if: steps.writing_assistant_auth.outputs.enabled == 'true'
+        working-directory: .external/writing-assistant/frontend
+        env:
+          API_BASE_URL: ${{ vars.WRITING_ASSISTANT_API_URL }}
+        run: |
+          npm ci --legacy-peer-deps
+          npm run build
+
+      - name: Bundle Writing Assistant into dist
+        if: steps.writing_assistant_auth.outputs.enabled == 'true'
+        run: |
+          mkdir -p dist/demos/writing-assistant
+          cp -r .external/writing-assistant/frontend/dist/. dist/demos/writing-assistant/
+          rm -f dist/demos/writing-assistant/*.map
+          rm -f dist/demos/writing-assistant/manifest*.xml
+          rm -f dist/demos/writing-assistant/commands.*
+          rm -f dist/demos/writing-assistant/taskpane.html
+          touch dist/demos/writing-assistant/.nojekyll
+          test -f dist/demos/writing-assistant/index.html && test -f dist/demos/writing-assistant/taskpane.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

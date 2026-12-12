@@ -28,18 +28,20 @@ Actions at:
 ```
 Ernesto776.github.io/
 ├── .github/workflows/
-│   └── deploy.yml                # CI/CD deploy + Try Harder HTML5 bundle
+│   └── deploy.yml                # CI/CD deploy + game & demo bundles
 ├── index.html                    # Main portfolio HTML entrypoint
 ├── play-try-harder.html          # Dedicated Try Harder Arcade Player page
+├── play-writing-assistant.html   # Dedicated Writing Assistant Demo page
 ├── package.json                  # Dependencies and scripts
 ├── vite.config.js                # Vite multi-page & Vitest configuration
 ├── vite-plugins/
-│   └── localGamesPlugin.js       # Local dev/preview server for game builds
+│   └── localGamesPlugin.js       # Local dev/preview server for demo builds
 ├── tailwind.config.js            # Tailwind config with glass tokens
 ├── postcss.config.js             # PostCSS plugins
 ├── src/
 │   ├── main.jsx                  # Portfolio React root mount
 │   ├── playTryHarderMain.jsx     # Arcade Player React root mount
+│   ├── playWritingAssistantMain.jsx # Writing Assistant React root mount
 │   ├── App.jsx                   # Main portfolio layout & ambient orbs
 │   ├── index.css                 # Global stylesheet & glass utility classes
 │   ├── data/
@@ -51,14 +53,17 @@ Ernesto776.github.io/
 │       ├── Hero.jsx              # Hero presentation banner
 │       ├── ProjectCard.jsx       # Reusable glassmorphic project card
 │       ├── ProjectShowcase.jsx   # Filterable projects grid
+│       ├── EmbedDemoShell.jsx    # Shared iframe demo wrapper shell
 │       ├── TryHarderPlayer.jsx   # Responsive 16:9 HTML5 arcade player
+│       ├── WritingAssistantPlayer.jsx # Writing Assistant showcase wrapper
 │       ├── SkillsSection.jsx     # Categorized skills matrix
 │       └── Footer.jsx            # Contact links and footer
 └── tests/
     ├── setupTests.js             # Testing library environment setup
     ├── App.integration.test.jsx  # Portfolio filter & play flow tests
-    ├── ProjectCard.test.jsx      # Card & Play Game button tests
+    ├── ProjectCard.test.jsx      # Card & demo launcher button tests
     ├── TryHarderPlayer.test.jsx  # Arcade player availability & UI tests
+    ├── WritingAssistantPlayer.test.jsx # Writing Assistant player tests
     ├── localGamesPlugin.test.js  # Static middleware path safety tests
     ├── projectsData.test.js      # Data schema integrity tests
     └── windowLauncher.test.js    # Window open & fallback tests
@@ -66,8 +71,29 @@ Ernesto776.github.io/
 
 ---
 
-## Try Harder HTML5 Arcade Player & Auto-Sync
+## Interactive Demo Windows & Cross-Repo Auto-Sync
 
-Clicking **Play Game** on the *Try Harder* card opens
-`play-try-harder.html` in a dedicated centered window featuring a responsive
-16:9 canvas, reload control, fullscreen mode, and control hints.
+- **Try Harder (`play-try-harder.html`)**: Clicking **Play Game** opens a
+  dedicated centered window serving the compiled HTML5 game from
+  `/games/try-harder/`.
+- **Writing Assistant (`play-writing-assistant.html`)**: Clicking
+  **Try Interactive Demo** opens a dedicated centered window serving the
+  React + Fluent UI browser showcase from `/demos/writing-assistant/`.
+
+### Local Development Serving
+During `npm run dev` or `npm run preview`, `vite-plugins/localGamesPlugin.js`
+automatically serves sibling repository builds without committing binaries:
+- `/games/try-harder/` ← `../Try-Harder-restoration-project/export/html5/bin/`
+- `/demos/writing-assistant/` ← `../Microsoft-grammar-spellcheck/frontend/dist/`
+
+### GitHub Actions Cross-Repo Secrets
+Because both upstream repositories are private, `deploy.yml` reads:
+- `TRY_HARDER_REPO_TOKEN` (and optional `WRITING_ASSISTANT_REPO_TOKEN`, falling
+  back to `TRY_HARDER_REPO_TOKEN`) in **Ernesto776.github.io**.
+- `PORTFOLIO_DISPATCH_TOKEN` in **Try-Harder-restoration-project** and
+  `PORTFOLIO_DISPATCH_TOKEN` / `PAGES_DEPLOY_TOKEN` in
+  **Microsoft-grammar-spellcheck** to dispatch `repository_dispatch` rebuilds
+  whenever either `main` branch is updated.
+- Optional variable `WRITING_ASSISTANT_API_URL` in **Ernesto776.github.io** if
+  a live FastAPI backend is hosted; otherwise offline sample essays run
+  automatically.
