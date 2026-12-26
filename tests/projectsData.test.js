@@ -7,7 +7,8 @@ import {
     CATEGORIES,
     SKILL_CATEGORIES,
     TRY_HARDER_CONFIG,
-    WRITING_ASSISTANT_CONFIG
+    WRITING_ASSISTANT_CONFIG,
+    INTERNSHIP_TRACKER_CONFIG
 } from '../src/data/projectsData';
 
 describe('projectsData Integrity', () => {
@@ -81,6 +82,29 @@ describe('projectsData Integrity', () => {
         expect(writingApp.demoWindowOptions).toEqual({
             width: 1240,
             height: 820
+        });
+    });
+
+    it('configures Internship Tracker with live Streamlit URL', () => {
+        expect(INTERNSHIP_TRACKER_CONFIG.liveUrl).toBe(
+            'https://internship-scraper.streamlit.app/'
+        );
+        expect(INTERNSHIP_TRACKER_CONFIG.repoUrl).toBe(
+            'https://github.com/Ernesto776/Internship-scraper'
+        );
+
+        const scraper = PROJECTS.find(
+            (proj) => proj.id === 'internship-scraper'
+        );
+        expect(scraper).toBeDefined();
+        expect(scraper.demoType).toBe('external');
+        expect(scraper.demoLabel).toBe('Launch Live App');
+        expect(scraper.demoUrl).toBe(
+            'https://internship-scraper.streamlit.app/'
+        );
+        expect(scraper.demoWindowOptions).toEqual({
+            width: 1280,
+            height: 840
         });
     });
 });

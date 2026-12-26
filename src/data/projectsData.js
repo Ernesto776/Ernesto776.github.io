@@ -66,6 +66,14 @@ export const WRITING_ASSISTANT_CONFIG = {
     ]
 };
 
+export const INTERNSHIP_TRACKER_CONFIG = {
+    title: 'Automated Internship Tracker & Analytics',
+    liveUrl: 'https://internship-scraper.streamlit.app/',
+    repoUrl: 'https://github.com/Ernesto776/Internship-scraper',
+    windowName: 'InternshipTrackerDemoWindow',
+    windowOptions: { width: 1280, height: 840 }
+};
+
 export const PROJECTS = [
     {
         id: 'microsoft-grammar-spellcheck',
@@ -113,9 +121,10 @@ export const PROJECTS = [
         id: 'internship-scraper',
         title: 'Automated Internship Tracker & Analytics',
         description:
-            'A full-stack job monitoring system that crawls listings, ' +
-            'persists records to PostgreSQL, alerts via automated email ' +
-            'summaries on a 15-min cron, and visualizes trends on Streamlit.',
+            'A full-stack job monitoring system hosted live on Streamlit ' +
+            'Cloud that crawls listings, persists records to PostgreSQL, ' +
+            'visualizes trends with Plotly, and supports guest searches plus ' +
+            'OTP/HMAC-verified email alerts on a 15-min cron.',
         category: 'tools',
         tags: [
             'Python',
@@ -126,15 +135,23 @@ export const PROJECTS = [
             'Plotly'
         ],
         highlights: [
-            'Serverless GitHub Actions background scraping running every 15 min.',
-            'Relational persistence and deduplication on cloud PostgreSQL (Render).',
-            'Interactive analytics dashboard built with Streamlit and Plotly.',
-            'Automated HTML email summaries triggered on newly detected postings.'
+            'Live Streamlit Cloud app with instant guest board scraping ' +
+                'and interactive Plotly analytics.',
+            'Email ownership verification via 6-digit OTPs and HMAC links, ' +
+                'with anti-spam throttling and SSRF URL guards.',
+            'Serverless GitHub Actions background scraping running every ' +
+                '15 min with automated HTML email alerts.',
+            'Relational persistence and deduplication on cloud PostgreSQL ' +
+                '(Render).'
         ],
-        demoUrl: 'https://github.com/Ernesto776/Internship-scraper',
-        githubUrl: 'https://github.com/Ernesto776/Internship-scraper',
+        demoUrl: INTERNSHIP_TRACKER_CONFIG.liveUrl,
+        demoLabel: 'Launch Live App',
+        demoType: 'external',
+        demoWindowName: INTERNSHIP_TRACKER_CONFIG.windowName,
+        demoWindowOptions: INTERNSHIP_TRACKER_CONFIG.windowOptions,
+        githubUrl: INTERNSHIP_TRACKER_CONFIG.repoUrl,
         featured: true,
-        stats: '15-Min Cron & Alerts'
+        stats: 'Live Streamlit App & Cron'
     },
     {
         id: 'try-harder-restoration-project',

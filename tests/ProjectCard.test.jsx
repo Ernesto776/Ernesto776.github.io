@@ -152,4 +152,36 @@ describe('ProjectCard Component', () => {
         );
         expect(mockPopup.focus).toHaveBeenCalledTimes(1);
     });
+
+    it('renders Launch Live App CTA for external hosted demos', () => {
+        const mockPopup = { opener: window, focus: vi.fn() };
+        openSpy = vi.spyOn(window, 'open').mockReturnValue(mockPopup);
+
+        const externalProject = {
+            ...mockProject,
+            id: 'internship-scraper-test',
+            demoUrl: 'https://internship-scraper.streamlit.app/',
+            demoLabel: 'Launch Live App',
+            demoType: 'external',
+            demoWindowName: 'InternshipTrackerDemoWindow',
+            demoWindowOptions: { width: 1280, height: 840 }
+        };
+
+        render(<ProjectCard project={externalProject} />);
+        const launchLink = screen.getByText('Launch Live App').closest('a');
+
+        expect(launchLink).toHaveAttribute(
+            'href',
+            'https://internship-scraper.streamlit.app/'
+        );
+        expect(launchLink).toHaveAttribute('target', '_blank');
+
+        fireEvent.click(launchLink);
+        expect(openSpy).toHaveBeenCalledWith(
+            'https://internship-scraper.streamlit.app/',
+            'InternshipTrackerDemoWindow',
+            expect.stringContaining('width=1280,height=840')
+        );
+        expect(mockPopup.focus).toHaveBeenCalledTimes(1);
+    });
 });

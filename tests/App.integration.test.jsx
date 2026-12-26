@@ -69,4 +69,30 @@ describe('Portfolio App Integration', () => {
             expect.stringContaining('width=1240,height=820')
         );
     });
+
+    it('launches Internship Tracker live app from Tools filter', () => {
+        const mockPopup = { opener: window, focus: vi.fn() };
+        openSpy = vi.spyOn(window, 'open').mockReturnValue(mockPopup);
+
+        render(<App />);
+
+        fireEvent.click(screen.getByText('Tools & Automation'));
+
+        expect(
+            screen.getByText('Automated Internship Tracker & Analytics')
+        ).toBeInTheDocument();
+
+        const launchLink = screen.getByText('Launch Live App').closest('a');
+        expect(launchLink).toHaveAttribute(
+            'href',
+            'https://internship-scraper.streamlit.app/'
+        );
+
+        fireEvent.click(launchLink);
+        expect(openSpy).toHaveBeenCalledWith(
+            'https://internship-scraper.streamlit.app/',
+            'InternshipTrackerDemoWindow',
+            expect.stringContaining('width=1280,height=840')
+        );
+    });
 });

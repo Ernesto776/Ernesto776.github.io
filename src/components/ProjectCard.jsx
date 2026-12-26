@@ -10,6 +10,7 @@ import {
     ExternalLink,
     FileCheck2,
     Gamepad2,
+    Globe,
     Sparkles
 } from 'lucide-react';
 import GithubIcon from './GithubIcon';
@@ -32,6 +33,16 @@ const DEMO_LAUNCHERS = {
         buttonClass:
             'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
             'to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 ' +
+            'shadow-md shadow-indigo-600/25 text-white text-xs ' +
+            'font-medium flex items-center justify-center gap-1.5 ' +
+            'transition-all'
+    },
+    external: {
+        icon: Globe,
+        defaultLabel: 'Launch Live App',
+        buttonClass:
+            'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
+            'to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 ' +
             'shadow-md shadow-indigo-600/25 text-white text-xs ' +
             'font-medium flex items-center justify-center gap-1.5 ' +
             'transition-all'
