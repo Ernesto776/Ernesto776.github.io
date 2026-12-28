@@ -1,8 +1,9 @@
 # Ernesto's Personal Portfolio (Ernesto776.github.io)
 
-A sleek, responsive personal portfolio website hosted on GitHub Pages.
+A responsive personal developer portfolio hosted on GitHub Pages.
 Built with **React**, **Vite**, **Tailwind CSS**, and **Lucide Icons**
-featuring a glassmorphic visual aesthetic and automated GitHub Actions
+featuring a somewhat older visual aesthetic,
+interactive cross-repo demo launchers, and automated GitHub Actions
 deployments.
 
 ---
@@ -17,7 +18,7 @@ Actions at:
 ## Tech Stack
 - **Framework**: React 18
 - **Bundler & Dev Server**: Vite
-- **Styling**: Tailwind CSS with custom glassmorphism utilities
+- **Styling**: Tailwind CSS with custom portal window and bevel utilities
 - **Icons**: Lucide React
 - **Testing**: Vitest & React Testing Library
 - **CI/CD**: GitHub Actions (`.github/workflows/deploy.yml`)
@@ -36,31 +37,33 @@ Ernesto776.github.io/
 ├── vite.config.js                # Vite multi-page & Vitest configuration
 ├── vite-plugins/
 │   └── localGamesPlugin.js       # Local dev/preview server for demo builds
-├── tailwind.config.js            # Tailwind config with glass tokens
+├── tailwind.config.js            # Tailwind config with portal color tokens
 ├── postcss.config.js             # PostCSS plugins
 ├── src/
 │   ├── main.jsx                  # Portfolio React root mount
 │   ├── playTryHarderMain.jsx     # Arcade Player React root mount
 │   ├── playWritingAssistantMain.jsx # Writing Assistant React root mount
-│   ├── App.jsx                   # Main portfolio layout & ambient orbs
-│   ├── index.css                 # Global stylesheet & glass utility classes
+│   ├── App.jsx                   # Main portfolio layout on grid canvas
+│   ├── index.css                 # Global grid, portal window & bevel styles
 │   ├── data/
 │   │   └── projectsData.js       # Central project & skill data registry
 │   ├── utils/
 │   │   └── windowLauncher.js     # Popup launcher with tab fallback
 │   └── components/
-│       ├── Navbar.jsx            # Glassmorphic top navigation bar
-│       ├── Hero.jsx              # Hero presentation banner
-│       ├── ProjectCard.jsx       # Reusable glassmorphic project card
-│       ├── ProjectShowcase.jsx   # Filterable projects grid
+│       ├── PortalWindow.jsx      # Reusable window chrome component
+│       ├── Navbar.jsx            # Sticky portal top navigation toolbar
+│       ├── Hero.jsx              # Welcome window & About system specs
+│       ├── ProjectCard.jsx       # Reusable windowed project card
+│       ├── ProjectShowcase.jsx   # Folder-tab filter & projects grid
 │       ├── EmbedDemoShell.jsx    # Shared iframe demo wrapper shell
 │       ├── TryHarderPlayer.jsx   # Responsive 16:9 HTML5 arcade player
 │       ├── WritingAssistantPlayer.jsx # Writing Assistant showcase wrapper
-│       ├── SkillsSection.jsx     # Categorized skills matrix
-│       └── Footer.jsx            # Contact links and footer
+│       ├── SkillsSection.jsx     # Windowed tech stack directory
+│       └── Footer.jsx            # Contact window & status bar
 └── tests/
     ├── setupTests.js             # Testing library environment setup
     ├── App.integration.test.jsx  # Portfolio filter & play flow tests
+    ├── PortalWindow.test.jsx     # Window chrome unit tests
     ├── ProjectCard.test.jsx      # Card & demo launcher button tests
     ├── TryHarderPlayer.test.jsx  # Arcade player availability & UI tests
     ├── WritingAssistantPlayer.test.jsx # Writing Assistant player tests

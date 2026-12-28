@@ -107,4 +107,16 @@ describe('projectsData Integrity', () => {
             height: 840
         });
     });
+
+    it('describes the portfolio project with current Dev Portal info', () => {
+        const portfolio = PROJECTS.find(
+            (proj) => proj.id === 'portfolio-v1'
+        );
+        expect(portfolio).toBeDefined();
+        expect(portfolio.title).toBe('Dev Portal Portfolio');
+        expect(portfolio.description).not.toMatch(/glass/i);
+        expect(
+            portfolio.highlights.some((h) => /glassmorphic/i.test(h))
+        ).toBe(false);
+    });
 });
