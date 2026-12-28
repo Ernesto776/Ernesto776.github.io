@@ -1,6 +1,6 @@
 /*
- * Reusable glassmorphic project card component.
- * Displays project title, description, architecture highlights, and links.
+ * Windowed project card component in the 2000s Indie Tech Portal style.
+ * Displays project titlebar, description, expandable highlights, and CTAs.
  */
 import React, { useState } from 'react';
 import {
@@ -11,9 +11,10 @@ import {
     FileCheck2,
     Gamepad2,
     Globe,
-    Sparkles
+    Star
 } from 'lucide-react';
 import GithubIcon from './GithubIcon';
+import PortalWindow from './PortalWindow';
 import { openInNewWindow } from '../utils/windowLauncher';
 
 const DEMO_LAUNCHERS = {
@@ -21,44 +22,35 @@ const DEMO_LAUNCHERS = {
         icon: Gamepad2,
         defaultLabel: 'Play Game',
         buttonClass:
-            'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
-            'to-purple-600 hover:from-indigo-500 hover:to-purple-500 ' +
-            'shadow-md shadow-indigo-600/25 text-white text-xs ' +
-            'font-medium flex items-center justify-center gap-1.5 ' +
-            'transition-all'
+            'flex-1 py-2 px-3 rounded bevel-btn bevel-btn-amber text-xs ' +
+            'font-semibold flex items-center justify-center gap-1.5'
     },
     interactive: {
         icon: FileCheck2,
         defaultLabel: 'Try Interactive Demo',
         buttonClass:
-            'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
-            'to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 ' +
-            'shadow-md shadow-indigo-600/25 text-white text-xs ' +
-            'font-medium flex items-center justify-center gap-1.5 ' +
-            'transition-all'
+            'flex-1 py-2 px-3 rounded bevel-btn bevel-btn-primary text-xs ' +
+            'font-semibold flex items-center justify-center gap-1.5'
     },
     external: {
         icon: Globe,
         defaultLabel: 'Launch Live App',
         buttonClass:
-            'flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 ' +
-            'to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 ' +
-            'shadow-md shadow-indigo-600/25 text-white text-xs ' +
-            'font-medium flex items-center justify-center gap-1.5 ' +
-            'transition-all'
+            'flex-1 py-2 px-3 rounded bevel-btn bevel-btn-emerald text-xs ' +
+            'font-semibold flex items-center justify-center gap-1.5'
     }
 };
 
 const DEFAULT_LINK_CLASS =
-    'flex-1 py-2 px-3 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 ' +
-    'text-white text-xs font-medium flex items-center justify-center ' +
-    'gap-1.5 transition-colors';
+    'flex-1 py-2 px-3 rounded bevel-btn bevel-btn-primary text-xs ' +
+    'font-semibold flex items-center justify-center gap-1.5';
 
-// Renders an individual project card with expandable architecture highlights
+// Renders an individual windowed project card with tactile controls
 export default function ProjectCard({ project }) {
     const [showHighlights, setShowHighlights] = useState(false);
 
     const {
+        id,
         title,
         description,
         tags,
@@ -81,7 +73,7 @@ export default function ProjectCard({ project }) {
         ? launcher.buttonClass
         : DEFAULT_LINK_CLASS;
 
-    // Toggles visibility of the architecture highlights bullet list
+    // Toggles visibility of the architecture highlights specification panel
     const toggleHighlights = () => {
         setShowHighlights((prev) => !prev);
     };
@@ -99,143 +91,143 @@ export default function ProjectCard({ project }) {
     };
 
     return (
-        <article
-            className="glass-panel glass-panel-hover rounded-2xl p-6 flex
-                flex-col justify-between h-full relative group transition-all"
-        >
-            <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                    <span
-                        className="text-xs font-semibold px-2.5 py-1 rounded-lg
-                            bg-indigo-500/10 text-indigo-400 border
-                            border-indigo-500/20"
-                    >
-                        {stats || 'Project'}
-                    </span>
+        <article className="h-full flex">
+            <PortalWindow
+                titlePath={`proj://${id}`}
+                rightLabel={stats || 'Project'}
+                showControls={false}
+                className="portal-window-hover w-full flex flex-col"
+                bodyClassName="p-5 flex flex-col justify-between flex-1"
+            >
+                <div>
                     {featured && (
-                        <span
-                            className="flex items-center gap-1 text-xs
-                                font-medium text-amber-300"
-                        >
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>Featured</span>
-                        </span>
+                        <div className="mb-2.5">
+                            <span
+                                className="inline-flex items-center gap-1
+                                    font-mono text-[11px] font-semibold px-2
+                                    py-0.5 rounded-sm bg-amber-50
+                                    text-amber-800 border border-amber-300"
+                            >
+                                <Star className="w-3 h-3" />
+                                <span>Featured</span>
+                            </span>
+                        </div>
+                    )}
+
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                        {title}
+                    </h3>
+
+                    <p
+                        className="mt-2.5 text-sm text-slate-700
+                            leading-relaxed"
+                    >
+                        {description}
+                    </p>
+
+                    {highlights && highlights.length > 0 && (
+                        <div className="mt-4">
+                            <button
+                                type="button"
+                                onClick={toggleHighlights}
+                                className="text-xs font-mono font-semibold
+                                    text-blue-700 hover:text-blue-900 flex
+                                    items-center gap-1.5 py-1
+                                    transition-colors"
+                                aria-expanded={showHighlights}
+                            >
+                                <span>
+                                    {showHighlights
+                                        ? 'Hide Key Highlights'
+                                        : 'View Architecture & Highlights'}
+                                </span>
+                                {showHighlights ? (
+                                    <ChevronUp className="w-3.5 h-3.5" />
+                                ) : (
+                                    <ChevronDown className="w-3.5 h-3.5" />
+                                )}
+                            </button>
+
+                            {showHighlights && (
+                                <ul
+                                    className="mt-2.5 space-y-2 border
+                                        border-slate-300 rounded bg-slate-50
+                                        p-3 text-xs text-slate-700"
+                                >
+                                    {highlights.map((item, idx) => (
+                                        <li
+                                            key={idx}
+                                            className="flex items-start gap-2"
+                                        >
+                                            <CheckCircle2
+                                                className="w-3.5 h-3.5
+                                                    text-emerald-700 mt-0.5
+                                                    flex-shrink-0"
+                                            />
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
                     )}
                 </div>
 
-                <h3
-                    className="text-xl font-bold text-white
-                        group-hover:text-indigo-300 transition-colors"
-                >
-                    {title}
-                </h3>
-
-                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                    {description}
-                </p>
-
-                {highlights && highlights.length > 0 && (
-                    <div className="mt-4">
-                        <button
-                            type="button"
-                            onClick={toggleHighlights}
-                            className="text-xs font-medium text-indigo-400
-                                hover:text-indigo-300 flex items-center gap-1.5
-                                py-1 transition-colors"
-                            aria-expanded={showHighlights}
-                        >
-                            <span>
-                                {showHighlights
-                                    ? 'Hide Key Highlights'
-                                    : 'View Architecture & Highlights'}
-                            </span>
-                            {showHighlights ? (
-                                <ChevronUp className="w-3.5 h-3.5" />
-                            ) : (
-                                <ChevronDown className="w-3.5 h-3.5" />
-                            )}
-                        </button>
-
-                        {showHighlights && (
-                            <ul
-                                className="mt-3 space-y-2 border-t
-                                    border-slate-800/80 pt-3 text-xs
-                                    text-slate-300"
+                <div className="mt-5">
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                        {tags.map((tag) => (
+                            <span
+                                key={tag}
+                                className="portal-chip font-mono text-[11px]
+                                    px-2 py-0.5 rounded-sm"
                             >
-                                {highlights.map((item, idx) => (
-                                    <li
-                                        key={idx}
-                                        className="flex items-start gap-2"
-                                    >
-                                        <CheckCircle2
-                                            className="w-3.5 h-3.5
-                                                text-emerald-400 mt-0.5
-                                                flex-shrink-0"
-                                        />
-                                        <span>{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+
+                    <div
+                        className="flex items-center gap-2.5 pt-3 border-t
+                            border-slate-200"
+                    >
+                        {demoUrl && (
+                            <a
+                                href={demoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={handlePrimaryAction}
+                                className={primaryLinkClass}
+                            >
+                                {LauncherIcon ? (
+                                    <>
+                                        <LauncherIcon className="w-3.5 h-3.5" />
+                                        <span>{actionLabel}</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <span>{actionLabel}</span>
+                                        <ExternalLink className="w-3.5 h-3.5" />
+                                    </>
+                                )}
+                            </a>
+                        )}
+                        {githubUrl && (
+                            <a
+                                href={githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bevel-btn py-2 px-3 rounded text-xs
+                                    font-mono font-semibold flex items-center
+                                    gap-1.5"
+                                aria-label={`Source code for ${title}`}
+                            >
+                                <GithubIcon className="w-3.5 h-3.5" />
+                                <span>Code</span>
+                            </a>
                         )}
                     </div>
-                )}
-            </div>
-
-            <div className="mt-6">
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                    {tags.map((tag) => (
-                        <span
-                            key={tag}
-                            className="glass-pill text-xs px-2.5 py-1
-                                rounded-md text-slate-300"
-                        >
-                            {tag}
-                        </span>
-                    ))}
                 </div>
-
-                <div
-                    className="flex items-center gap-3 pt-3 border-t
-                        border-slate-800"
-                >
-                    {demoUrl && (
-                        <a
-                            href={demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={handlePrimaryAction}
-                            className={primaryLinkClass}
-                        >
-                            {LauncherIcon ? (
-                                <>
-                                    <LauncherIcon className="w-3.5 h-3.5" />
-                                    <span>{actionLabel}</span>
-                                </>
-                            ) : (
-                                <>
-                                    <span>{actionLabel}</span>
-                                    <ExternalLink className="w-3.5 h-3.5" />
-                                </>
-                            )}
-                        </a>
-                    )}
-                    {githubUrl && (
-                        <a
-                            href={githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="py-2 px-3 rounded-lg glass-pill
-                                hover:border-slate-400 text-slate-300
-                                hover:text-white text-xs font-medium flex
-                                items-center gap-1.5 transition-colors"
-                            aria-label={`Source code for ${title}`}
-                        >
-                            <GithubIcon className="w-3.5 h-3.5" />
-                            <span>Code</span>
-                        </a>
-                    )}
-                </div>
-            </div>
+            </PortalWindow>
         </article>
     );
 }

@@ -1,53 +1,71 @@
 /*
- * Technical skills matrix component categorized by area.
+ * Technical skills matrix styled as windowed directory panels.
  */
 import React from 'react';
-import { SKILL_CATEGORIES } from '../data/projectsData';
 import { Cpu } from 'lucide-react';
+import PortalWindow from './PortalWindow';
+import { SKILL_CATEGORIES } from '../data/projectsData';
 
-// Renders glassmorphic cards showing core competencies
+// Converts a category title into a clean directory slug path
+function toDirPath(title) {
+    return (
+        'dir://' +
+        title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '')
+    );
+}
+
+// Renders windowed cards showing categorized technical competencies
 export default function SkillsSection() {
     return (
-        <section id="skills" className="py-16 px-4 max-w-6xl mx-auto">
-            <div className="text-center mb-12">
+        <section id="skills" className="py-12 px-4 max-w-6xl mx-auto">
+            <div className="mb-8">
                 <div
-                    className="inline-flex items-center gap-2 p-2 rounded-xl
-                        bg-indigo-500/10 text-indigo-400 mb-3"
+                    className="flex items-center gap-2 font-mono text-xs
+                        font-semibold text-blue-700 mb-1"
                 >
-                    <Cpu className="w-5 h-5" />
+                    <Cpu className="w-4 h-4" />
+                    <span>SYSTEM // /TECH-STACK</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                    Skills & Tech Stack
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+                    Skills &amp; Tech Stack
                 </h2>
-                <p className="mt-2 text-slate-400 max-w-xl mx-auto">
-                    Technologies and development tools I use to bring ideas to life.
+                <p className="mt-1 text-sm text-slate-600 max-w-xl">
+                    Languages, frameworks, and tools used across these
+                    repositories.
                 </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {SKILL_CATEGORIES.map((category) => (
-                    <div
+                    <PortalWindow
                         key={category.title}
-                        className="glass-panel glass-panel-hover rounded-2xl
-                            p-6"
+                        titlePath={toDirPath(category.title)}
+                        rightLabel={`${category.skills.length} ITEMS`}
+                        showControls={false}
+                        className="portal-window-hover"
                     >
-                        <h3 className="text-lg font-semibold text-white mb-4
-                            pb-2 border-b border-slate-800">
+                        <h3
+                            className="text-base font-bold text-slate-900
+                                mb-3 pb-2 border-b border-slate-200"
+                        >
                             {category.title}
                         </h3>
                         <div className="flex flex-wrap gap-2">
                             {category.skills.map((skill) => (
                                 <span
                                     key={skill}
-                                    className="glass-pill px-3 py-1.5
-                                        rounded-lg text-xs font-medium
-                                        text-slate-200"
+                                    className="portal-chip px-2.5 py-1
+                                        rounded-sm font-mono text-xs
+                                        font-medium"
                                 >
                                     {skill}
                                 </span>
                             ))}
                         </div>
-                    </div>
+                    </PortalWindow>
                 ))}
             </div>
         </section>

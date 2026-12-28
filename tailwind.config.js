@@ -1,22 +1,38 @@
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
-        "./index.html",
-        "./src/**/*.{js,ts,jsx,tsx}"
+        './index.html',
+        './play-try-harder.html',
+        './play-writing-assistant.html',
+        './src/**/*.{js,ts,jsx,tsx}'
     ],
     theme: {
         extend: {
             colors: {
-                glass: {
-                    base: "rgba(15, 23, 42, 0.75)",
-                    card: "rgba(30, 41, 59, 0.6)",
-                    cardHover: "rgba(51, 65, 85, 0.75)",
-                    border: "rgba(255, 255, 255, 0.12)",
-                    borderGlow: "rgba(99, 102, 241, 0.4)"
+                portal: {
+                    canvas: '#eef2f6',
+                    surface: '#ffffff',
+                    chrome: '#e2e8f0',
+                    border: '#94a3b8',
+                    ink: '#0f172a',
+                    cobalt: '#1d4ed8',
+                    amber: '#d97706'
                 }
             },
-            backdropBlur: {
-                xs: "2px"
+            fontFamily: {
+                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                display: [
+                    'Space Grotesk',
+                    'Inter',
+                    'system-ui',
+                    'sans-serif'
+                ],
+                mono: [
+                    'JetBrains Mono',
+                    'ui-monospace',
+                    'SFMono-Regular',
+                    'monospace'
+                ]
             }
         }
     },

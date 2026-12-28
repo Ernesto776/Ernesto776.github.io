@@ -1,72 +1,81 @@
 /*
- * Footer component with contact links
+ * Footer component with windowed contact card and retro status bar.
  */
 import React from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
 import GithubIcon from './GithubIcon';
+import PortalWindow from './PortalWindow';
 
-// Renders the footer with contact info
+// Renders the contact portal window and bottom status strip
 export default function Footer() {
+    // Scrolls smoothly back to the top of the portal page
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     return (
-        <footer
-            id="contact"
-            className="mt-20 border-t border-slate-800/80 px-4 py-12"
-        >
-            <div
-                className="max-w-6xl mx-auto flex flex-col md:flex-row
-                    items-center justify-between gap-6 text-center md:text-left"
+        <footer id="contact" className="mt-16 px-4 pb-8 max-w-6xl mx-auto
+            w-full">
+            <PortalWindow
+                titlePath="net://contact/ernesto.eml"
+                rightLabel="CONTACT"
+                bodyClassName="p-6"
             >
-                <div>
-                    <h3 className="text-xl font-bold text-white">
-                        Feel free to explore my GitHub page!
-                    </h3>
-                    <p className="mt-1 text-sm text-slate-400"> 
-                        {/* Maybe I can add something onto here later */}
-                    </p>
-                </div>
+                <div
+                    className="flex flex-col md:flex-row items-center
+                        justify-between gap-6 text-center md:text-left"
+                >
+                    <div>
+                        <h3 className="text-xl font-bold text-slate-900">
+                            Feel free to explore my GitHub page!
+                        </h3>
+                        <p className="mt-1 text-sm text-slate-600 font-mono">
+                            {/* Maybe I can add something onto here later */}
+                        </p>
+                    </div>
 
-                <div className="flex items-center gap-4">
-                    <a
-                        href="https://github.com/Ernesto776"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass-panel glass-panel-hover p-2.5 rounded-xl
-                            text-slate-300 hover:text-white"
-                        aria-label="Ernesto776's GitHub Profile"
-                    >
-                        <GithubIcon className="w-5 h-5" />
-                    </a>
-                    <a
-                        href="mailto:galianaernesto@gmail.com"
-                        className="glass-panel glass-panel-hover p-2.5 rounded-xl
-                            text-slate-300 hover:text-white"
-                        aria-label="Email Contact"
-                    >
-                        <Mail className="w-5 h-5" />
-                    </a>
-                    <button
-                        onClick={scrollToTop}
-                        className="glass-panel glass-panel-hover p-2.5 rounded-xl
-                            text-slate-300 hover:text-white"
-                        aria-label="Back to top"
-                    >
-                        <ArrowUp className="w-5 h-5" />
-                    </button>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <a
+                            href="https://github.com/Ernesto776"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bevel-btn px-3.5 py-2 rounded text-xs
+                                font-mono font-semibold flex items-center
+                                gap-2"
+                            aria-label="Ernesto776's GitHub Profile"
+                        >
+                            <GithubIcon className="w-4 h-4" />
+                            <span>GitHub</span>
+                        </a>
+                        <a
+                            href="mailto:galianaernesto@gmail.com"
+                            className="bevel-btn bevel-btn-primary px-3.5 py-2
+                                rounded text-xs font-mono font-semibold flex
+                                items-center gap-2"
+                            aria-label="Email Contact"
+                        >
+                            <Mail className="w-4 h-4" />
+                            <span>Send Email</span>
+                        </a>
+                        <button
+                            type="button"
+                            onClick={scrollToTop}
+                            className="bevel-btn p-2 rounded"
+                            aria-label="Back to top"
+                        >
+                            <ArrowUp className="w-4 h-4" />
+                        </button>
+                    </div>
                 </div>
-            </div>
+            </PortalWindow>
 
             <div
-                className="max-w-6xl mx-auto mt-8 pt-6 border-t
-                    border-slate-900 text-center text-xs text-slate-500"
+                className="mt-4 px-3 py-2 bg-slate-200/80 border
+                    border-slate-400 rounded flex flex-wrap items-center
+                    justify-between gap-2 text-xs font-mono text-slate-700"
             >
-                <p>
-                    &copy; {new Date().getFullYear()} Ernesto. Hosted on GitHub
-                    Pages.
-                </p>
+                <span>HOSTED ON GITHUB PAGES</span>
+                <span>&copy; {new Date().getFullYear()} Ernesto776</span>
             </div>
         </footer>
     );

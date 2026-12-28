@@ -1,78 +1,160 @@
 /*
- * Hero banner component highlighting introduction and core calls-to-action.
+ * Two-column Indie Dev Portal hero combining welcome window and about specs.
  */
 import React from 'react';
-import { ArrowDown, Code2, ExternalLink } from 'lucide-react';
+import { ArrowRight, Code2, Mail, User } from 'lucide-react';
+import PortalWindow from './PortalWindow';
 
-// Displays greeting, status pill, headline, and primary action buttons
+const PROFILE_SPECS = [
+    { label: 'Handle', value: 'Ernesto776' },
+    { label: 'Focus', value: 'Web Apps · Automation · Game Ports' },
+    { label: 'Live Demos', value: '3 Browser-Playable Projects' },
+    { label: 'Building', value: 'Word Add-In, Scraper, Try Harder' }
+];
+
+// Renders the welcome window and developer system specs window
 export default function Hero() {
     return (
         <section
             id="top"
-            className="relative px-4 pt-16 pb-20 sm:pt-24 sm:pb-28 max-w-5xl
-                mx-auto text-center flex flex-col items-center"
+            className="px-4 pt-8 pb-10 sm:pt-12 max-w-6xl mx-auto"
         >
             <div
-                className="inline-flex items-center gap-2 px-3.5 py-1.5
-                    rounded-full glass-pill mb-6 text-xs sm:text-sm
-                    text-indigo-300 border-indigo-400/20"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
             >
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Available for collaborations & new projects</span>
+                <div className="lg:col-span-7 flex">
+                    <PortalWindow
+                        titlePath="ernesto://home/welcome.html"
+                        rightLabel="DEV PORTAL"
+                        active={true}
+                        className="w-full flex flex-col"
+                        bodyClassName="p-6 sm:p-8 flex flex-col
+                            justify-between flex-1"
+                    >
+                        <div>
+                            <div
+                                className="inline-block font-mono text-xs
+                                    font-semibold px-2.5 py-1 rounded-sm
+                                    bg-amber-50 text-amber-800 border
+                                    border-amber-300 mb-4"
+                            >
+                                [ PORTFOLIO // ERNESTO776 ]
+                            </div>
+
+                            <h1
+                                className="text-3xl sm:text-5xl font-bold
+                                    tracking-tight text-slate-900 leading-tight"
+                            >
+                                Software projects, tools, &amp;{' '}
+                                <span className="text-blue-700">
+                                    restored games.
+                                </span>
+                            </h1>
+
+                            <p
+                                className="mt-4 text-base text-slate-700
+                                    leading-relaxed max-w-xl"
+                            >
+                                I&apos;m Ernesto — I build practical developer
+                                tools, full-stack web apps, and cross-platform
+                                game restorations. Every featured project below
+                                has source code and an interactive demo you can
+                                launch directly from your browser.
+                            </p>
+                        </div>
+
+                        <div
+                            className="mt-7 pt-5 border-t border-slate-200
+                                flex flex-wrap items-center gap-3"
+                        >
+                            <a
+                                href="#projects"
+                                className="bevel-btn bevel-btn-primary px-5
+                                    py-2.5 rounded text-sm font-semibold
+                                    flex items-center gap-2"
+                            >
+                                <Code2 className="w-4 h-4" />
+                                <span>Browse Projects</span>
+                            </a>
+
+                            <a
+                                href="#contact"
+                                className="bevel-btn px-5 py-2.5 rounded
+                                    text-sm font-semibold flex items-center
+                                    gap-2"
+                            >
+                                <Mail className="w-4 h-4 text-slate-700" />
+                                <span>Contact Info</span>
+                            </a>
+                        </div>
+                    </PortalWindow>
+                </div>
+
+                <div className="lg:col-span-5 flex">
+                    <PortalWindow
+                        id="about"
+                        titlePath="C:\Ernesto\about.txt"
+                        rightLabel="SYS INFO"
+                        className="w-full flex flex-col"
+                        bodyClassName="p-5 sm:p-6 flex flex-col
+                            justify-between flex-1"
+                    >
+                        <div>
+                            <div
+                                className="flex items-center gap-2 text-xs
+                                    font-mono font-semibold text-slate-600
+                                    uppercase tracking-wider mb-3"
+                            >
+                                <User className="w-3.5 h-3.5 text-blue-700" />
+                                <span>Developer Directory</span>
+                            </div>
+
+                            <dl className="divide-y divide-slate-200 border
+                                border-slate-300 rounded bg-slate-50">
+                                {PROFILE_SPECS.map((spec) => (
+                                    <div
+                                        key={spec.label}
+                                        className="px-3 py-2.5 flex
+                                            items-baseline justify-between
+                                            gap-3 text-xs"
+                                    >
+                                        <dt
+                                            className="font-mono font-semibold
+                                                text-slate-600 flex-shrink-0"
+                                        >
+                                            {spec.label}:
+                                        </dt>
+                                        <dd
+                                            className="text-slate-900
+                                                font-medium text-right"
+                                        >
+                                            {spec.value}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </div>
+
+                        <div
+                            className="mt-5 pt-4 border-t border-slate-200
+                                flex items-center justify-between text-xs"
+                        >
+                            <span className="font-mono text-slate-600">
+                                Host: GitHub Pages
+                            </span>
+                            <a
+                                href="#projects"
+                                className="font-mono font-semibold
+                                    text-blue-700 hover:underline flex
+                                    items-center gap-1"
+                            >
+                                <span>Jump to demos</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                            </a>
+                        </div>
+                    </PortalWindow>
+                </div>
             </div>
-
-            <h1
-                className="text-4xl sm:text-6xl lg:text-7xl font-extrabold
-                    tracking-tight text-white max-w-4xl leading-tight sm:leading-none"
-            >
-                Building modern web apps &{' '}
-                <span
-                    className="bg-gradient-to-r from-indigo-400 via-purple-300
-                        to-pink-400 bg-clip-text text-transparent"
-                >
-                    sleek digital tools
-                </span>
-            </h1>
-
-            <p
-                className="mt-6 text-base sm:text-xl text-slate-300 max-w-2xl
-                    font-light leading-relaxed"
-            >
-                Welcome to my portfolio! I craft responsive applications,
-                clean architectures, and interactive digital experiences.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a
-                    href="#projects"
-                    className="px-6 py-3 rounded-xl bg-indigo-600
-                        hover:bg-indigo-500 text-white font-medium shadow-lg
-                        shadow-indigo-600/30 transition-all hover:scale-105
-                        flex items-center gap-2"
-                >
-                    <Code2 className="w-4 h-4" />
-                    <span>View Projects</span>
-                </a>
-
-                <a
-                    href="#contact"
-                    className="glass-panel glass-panel-hover px-6 py-3
-                        rounded-xl text-slate-200 font-medium flex items-center
-                        gap-2"
-                >
-                    <span>Get in Touch</span>
-                    <ExternalLink className="w-4 h-4 text-slate-400" />
-                </a>
-            </div>
-
-            <a
-                href="#projects"
-                aria-label="Scroll down to projects"
-                className="mt-14 p-2 text-slate-400 hover:text-white
-                    animate-bounce transition-colors"
-            >
-                <ArrowDown className="w-5 h-5" />
-            </a>
         </section>
     );
 }

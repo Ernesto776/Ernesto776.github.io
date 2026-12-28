@@ -95,4 +95,13 @@ describe('Portfolio App Integration', () => {
             expect.stringContaining('width=1280,height=840')
         );
     });
+
+    it('renders About directory window and authentic contact info', () => {
+        render(<App />);
+
+        expect(screen.getByText('C:\\Ernesto\\about.txt')).toBeInTheDocument();
+        expect(
+            screen.getByText('galianaernesto@gmail.com')
+        ).toBeInTheDocument();
+    });
 });

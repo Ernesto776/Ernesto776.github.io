@@ -1,5 +1,5 @@
 /*
- * Reusable glassmorphic wrapper for embedded interactive demos and games.
+ * Reusable portal window wrapper for embedded interactive demos and games.
  * Probes build availability, manages reload/fullscreen, and renders controls.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -36,7 +36,7 @@ async function probeBuildStatus(embedUrl) {
     }
 }
 
-// Renders header toolbar, centered demo stage iframe, and footer bar
+// Renders portal toolbar, centered demo stage iframe, and controls footer
 export default function EmbedDemoShell({
         config,
         icon: HeaderIcon,
@@ -145,120 +145,113 @@ export default function EmbedDemoShell({
     const reloadAriaLabel = config.reloadAriaLabel || 'Reload demo';
 
     return (
-        <div
-            className="h-screen w-screen flex flex-col overflow-hidden
-                relative text-slate-100"
-        >
-            {/* Ambient background glowing orbs */}
-            <div
-                className="glow-orb w-80 h-80 bg-indigo-600/20 top-4 left-8"
-                aria-hidden="true"
-            />
-            <div
-                className="glow-orb w-96 h-96 bg-purple-600/15
-                    bottom-8 right-8"
-                aria-hidden="true"
-            />
-
+        <div className="h-screen w-screen flex flex-col overflow-hidden
+            text-slate-900">
             {/* Header toolbar */}
-            <header className="relative z-10 px-4 pt-3 pb-2">
+            <header className="px-4 pt-3 pb-2">
                 <div
-                    className="max-w-7xl mx-auto glass-panel rounded-2xl
-                        px-4 py-2.5 flex flex-wrap items-center
-                        justify-between gap-3"
+                    className="max-w-7xl mx-auto portal-window overflow-hidden"
                 >
-                    <div className="flex items-center gap-3">
-                        <div
-                            className="p-1.5 rounded-lg bg-indigo-600/30
-                                border border-indigo-400/30 text-indigo-300"
-                        >
-                            {HeaderIcon && <HeaderIcon className="w-4 h-4" />}
-                        </div>
-                        <h1 className="text-base sm:text-lg font-bold">
-                            {config.title}
-                        </h1>
-                        <span
-                            className="glass-pill text-xs px-2.5 py-0.5
-                                rounded-full text-indigo-300"
-                        >
-                            {badgeText}
-                        </span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={handleReload}
-                            disabled={!isReady}
-                            className="glass-pill px-3 py-1.5 rounded-xl
-                                text-xs font-medium text-slate-200
-                                hover:text-white hover:border-indigo-400/50
-                                disabled:opacity-40 disabled:cursor-not-allowed
-                                flex items-center gap-1.5 transition-all"
-                            aria-label={reloadAriaLabel}
-                        >
-                            <RotateCcw className="w-3.5 h-3.5" />
-                            <span>Reload</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={handleToggleFullscreen}
-                            disabled={!isReady}
-                            className="glass-pill px-3 py-1.5 rounded-xl
-                                text-xs font-medium text-slate-200
-                                hover:text-white hover:border-indigo-400/50
-                                disabled:opacity-40 disabled:cursor-not-allowed
-                                flex items-center gap-1.5 transition-all"
-                            aria-label={
-                                isFullscreen
-                                    ? 'Exit fullscreen'
-                                    : 'Enter fullscreen'
-                            }
-                        >
-                            {isFullscreen ? (
-                                <Minimize2 className="w-3.5 h-3.5" />
-                            ) : (
-                                <Maximize2 className="w-3.5 h-3.5" />
-                            )}
-                            <span>
-                                {isFullscreen ? 'Exit Full' : 'Fullscreen'}
+                    <div
+                        className="portal-titlebar-active px-4 py-2 flex
+                            flex-wrap items-center justify-between gap-3"
+                    >
+                        <div className="flex items-center gap-2.5">
+                            <span
+                                className="p-1 rounded bg-white/15 border
+                                    border-white/30 text-white"
+                            >
+                                {HeaderIcon && (
+                                    <HeaderIcon className="w-4 h-4" />
+                                )}
                             </span>
-                        </button>
+                            <h1 className="text-sm sm:text-base font-bold">
+                                {config.title}
+                            </h1>
+                            <span
+                                className="font-mono text-[11px] px-2 py-0.5
+                                    rounded-sm bg-blue-950/50 border
+                                    border-blue-200/30 text-blue-100"
+                            >
+                                {badgeText}
+                            </span>
+                        </div>
 
-                        <a
-                            href="./index.html"
-                            className="glass-pill px-3 py-1.5 rounded-xl
-                                text-xs font-medium text-slate-200
-                                hover:text-white hover:border-indigo-400/50
-                                flex items-center gap-1.5 transition-all"
-                        >
-                            <ArrowLeft className="w-3.5 h-3.5" />
-                            <span>Portfolio</span>
-                        </a>
+                        <div className="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={handleReload}
+                                disabled={!isReady}
+                                className="bevel-btn px-3 py-1 rounded text-xs
+                                    font-mono font-semibold disabled:opacity-50
+                                    disabled:cursor-not-allowed flex
+                                    items-center gap-1.5"
+                                aria-label={reloadAriaLabel}
+                            >
+                                <RotateCcw className="w-3.5 h-3.5" />
+                                <span>Reload</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={handleToggleFullscreen}
+                                disabled={!isReady}
+                                className="bevel-btn px-3 py-1 rounded text-xs
+                                    font-mono font-semibold disabled:opacity-50
+                                    disabled:cursor-not-allowed flex
+                                    items-center gap-1.5"
+                                aria-label={
+                                    isFullscreen
+                                        ? 'Exit fullscreen'
+                                        : 'Enter fullscreen'
+                                }
+                            >
+                                {isFullscreen ? (
+                                    <Minimize2 className="w-3.5 h-3.5" />
+                                ) : (
+                                    <Maximize2 className="w-3.5 h-3.5" />
+                                )}
+                                <span>
+                                    {isFullscreen ? 'Exit Full' : 'Fullscreen'}
+                                </span>
+                            </button>
+
+                            <a
+                                href="./index.html"
+                                className="bevel-btn px-3 py-1 rounded text-xs
+                                    font-mono font-semibold flex items-center
+                                    gap-1.5"
+                            >
+                                <ArrowLeft className="w-3.5 h-3.5" />
+                                <span>Portfolio</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </header>
 
             {/* Centered responsive stage */}
             <main
-                className="relative z-10 flex-1 flex items-center
-                    justify-center px-4 py-1 min-h-0"
+                className="flex-1 flex items-center justify-center px-4 py-1
+                    min-h-0"
             >
                 <div
                     ref={stageRef}
-                    className={`${stageClassName} glass-panel rounded-2xl
-                        overflow-hidden relative ${stageBgClass} flex
-                        items-center justify-center`}
+                    className={`${stageClassName} portal-window overflow-hidden
+                        relative ${stageBgClass} flex items-center
+                        justify-center`}
                 >
                     {status === 'checking' && (
-                        <div className="text-center p-6">
+                        <div
+                            className="w-full h-full bg-white flex flex-col
+                                items-center justify-center text-center p-6"
+                        >
                             <div
-                                className="w-8 h-8 border-2 border-indigo-400
+                                className="w-8 h-8 border-2 border-blue-700
                                     border-t-transparent rounded-full
-                                    animate-spin mx-auto mb-3"
+                                    animate-spin mb-3"
                             />
-                            <p className="text-sm text-slate-300">
+                            <p className="text-sm font-mono text-slate-700">
                                 {config.loadingMessage}
                             </p>
                         </div>
@@ -280,44 +273,51 @@ export default function EmbedDemoShell({
 
                     {status === 'unavailable' && (
                         <div
-                            className="max-w-md text-center p-6 space-y-4
-                                bg-slate-950/90 rounded-2xl"
+                            className="w-full h-full bg-white flex items-center
+                                justify-center p-6"
                         >
-                            <div
-                                className="w-12 h-12 rounded-2xl bg-amber-500/15
-                                    border border-amber-400/30 text-amber-300
-                                    flex items-center justify-center mx-auto"
-                            >
-                                <AlertCircle className="w-6 h-6" />
-                            </div>
-                            <h2 className="text-lg font-bold text-white">
-                                {config.unavailableTitle}
-                            </h2>
-                            <p className="text-xs sm:text-sm text-slate-300">
-                                {config.unavailableMessage}
-                            </p>
-                            <div
-                                className="flex flex-wrap items-center
-                                    justify-center gap-3 pt-1"
-                            >
-                                <button
-                                    type="button"
-                                    onClick={checkAvailability}
-                                    className="px-4 py-2 rounded-xl
-                                        bg-indigo-600 hover:bg-indigo-500
-                                        text-white text-xs font-medium
-                                        transition-colors"
+                            <div className="max-w-md text-center space-y-4">
+                                <div
+                                    className="w-12 h-12 rounded bg-amber-50
+                                        border border-amber-400 text-amber-700
+                                        flex items-center justify-center
+                                        mx-auto"
                                 >
-                                    Retry
-                                </button>
-                                <a
-                                    href="./index.html"
-                                    className="glass-pill px-4 py-2 rounded-xl
-                                        text-xs font-medium text-slate-200
-                                        hover:text-white transition-colors"
+                                    <AlertCircle className="w-6 h-6" />
+                                </div>
+                                <h2
+                                    className="text-lg font-bold
+                                        text-slate-900"
                                 >
-                                    Back to Portfolio
-                                </a>
+                                    {config.unavailableTitle}
+                                </h2>
+                                <p
+                                    className="text-xs sm:text-sm
+                                        text-slate-700"
+                                >
+                                    {config.unavailableMessage}
+                                </p>
+                                <div
+                                    className="flex flex-wrap items-center
+                                        justify-center gap-3 pt-1"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={checkAvailability}
+                                        className="bevel-btn bevel-btn-primary
+                                            px-4 py-2 rounded text-xs font-mono
+                                            font-semibold"
+                                    >
+                                        Retry
+                                    </button>
+                                    <a
+                                        href="./index.html"
+                                        className="bevel-btn px-4 py-2 rounded
+                                            text-xs font-mono font-semibold"
+                                    >
+                                        Back to Portfolio
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     )}
@@ -325,16 +325,16 @@ export default function EmbedDemoShell({
             </main>
 
             {/* Footer legend */}
-            <footer className="relative z-10 px-4 pt-2 pb-3">
+            <footer className="px-4 pt-2 pb-3">
                 <div
-                    className="max-w-7xl mx-auto glass-panel rounded-2xl
-                        px-4 py-2 flex flex-wrap items-center
-                        justify-between gap-2 text-xs text-slate-300"
+                    className="max-w-7xl mx-auto portal-window px-4 py-2 flex
+                        flex-wrap items-center justify-between gap-2 text-xs
+                        text-slate-700"
                 >
                     <div className="flex flex-wrap items-center gap-3">
                         <span
-                            className="flex items-center gap-1.5 font-medium
-                                text-indigo-300"
+                            className="flex items-center gap-1.5 font-mono
+                                font-semibold text-blue-700"
                         >
                             <Keyboard className="w-3.5 h-3.5" />
                             <span>{controlsTitle}</span>
@@ -345,19 +345,20 @@ export default function EmbedDemoShell({
                                 className="flex items-center gap-1.5"
                             >
                                 <kbd
-                                    className="glass-pill px-2 py-0.5 rounded
-                                        text-slate-100 font-mono text-[11px]"
+                                    className="portal-chip px-2 py-0.5
+                                        rounded-sm font-mono text-[11px]
+                                        font-medium"
                                 >
                                     {item.keys}
                                 </kbd>
-                                <span className="text-slate-400">
+                                <span className="text-slate-600">
                                     {item.action}
                                 </span>
                             </span>
                         ))}
                     </div>
 
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] font-mono text-slate-600">
                         {config.footerTip}
                     </p>
                 </div>

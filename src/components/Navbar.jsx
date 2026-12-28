@@ -1,14 +1,15 @@
 /*
- * Navigation bar component with glassmorphism styling and smooth links.
+ * Navigation bar component styled as a 2000s developer portal toolbar.
  */
 import React, { useState } from 'react';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, Terminal, X } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
-// Renders the sticky top glassmorphic navigation bar
+// Renders the sticky top portal navigation bar with mobile menu support
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
 
+    // Toggles visibility of the mobile dropdown menu
     const toggleMenu = () => {
         setIsOpen((prev) => !prev);
     };
@@ -21,33 +22,44 @@ export default function Navbar() {
     ];
 
     return (
-        <header className="sticky top-0 z-50 px-4 py-3 sm:px-8">
+        <header className="sticky top-0 z-50 px-4 py-3 sm:px-6">
             <div
-                className="max-w-6xl mx-auto glass-panel rounded-2xl px-5 py-3
-                    flex items-center justify-between"
+                className="max-w-6xl mx-auto portal-window px-4 py-2.5
+                    flex items-center justify-between gap-4"
             >
-                <a
-                    href="#top"
-                    className="flex items-center gap-2 text-lg font-bold
-                        tracking-tight text-white hover:text-indigo-400
-                        transition-colors"
-                >
-                    <div
-                        className="p-1.5 rounded-lg bg-indigo-600/30
-                            border border-indigo-400/30 text-indigo-400"
+                <div className="flex items-center gap-3 min-w-0">
+                    <a
+                        href="#top"
+                        className="flex items-center gap-2 text-base sm:text-lg
+                            font-bold tracking-tight text-slate-900
+                            hover:text-blue-700 transition-colors"
                     >
-                        <Sparkles className="w-4 h-4" />
-                    </div>
-                    <span>Ernesto</span>
-                </a>
+                        <span
+                            className="p-1.5 rounded bg-blue-700 text-white
+                                border border-blue-900"
+                        >
+                            <Terminal className="w-4 h-4" />
+                        </span>
+                        <span className="font-display">Ernesto776</span>
+                    </a>
 
-                <nav className="hidden md:flex items-center gap-6">
+                    <span
+                        className="hidden sm:inline-block font-mono text-xs
+                            px-2 py-0.5 portal-chip rounded-sm text-slate-600"
+                    >
+                        ~/portfolio
+                    </span>
+                </div>
+
+                <nav className="hidden md:flex items-center gap-2">
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
-                            className="text-sm font-medium text-slate-300
-                                hover:text-white transition-colors"
+                            className="px-3 py-1.5 rounded text-sm font-medium
+                                text-slate-700 hover:text-blue-700
+                                hover:bg-slate-100 border border-transparent
+                                hover:border-slate-300 transition-colors"
                         >
                             {link.name}
                         </a>
@@ -56,42 +68,42 @@ export default function Navbar() {
                         href="https://github.com/Ernesto776"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="glass-pill px-3 py-1.5 rounded-xl
-                            flex items-center gap-2 text-sm text-slate-200
-                            hover:text-white hover:border-indigo-400/50
-                            transition-all"
+                        className="bevel-btn px-3 py-1.5 rounded text-xs
+                            font-mono font-semibold flex items-center gap-1.5"
                         aria-label="GitHub Profile"
                     >
-                        <GithubIcon className="w-4 h-4" />
+                        <GithubIcon className="w-3.5 h-3.5" />
                         <span>GitHub</span>
                     </a>
                 </nav>
 
                 <button
+                    type="button"
                     onClick={toggleMenu}
-                    className="md:hidden p-2 text-slate-300 hover:text-white"
+                    className="md:hidden bevel-btn p-1.5 rounded text-slate-800"
                     aria-label="Toggle navigation menu"
                 >
                     {isOpen ? (
-                        <X className="w-6 h-6" />
+                        <X className="w-5 h-5" />
                     ) : (
-                        <Menu className="w-6 h-6" />
+                        <Menu className="w-5 h-5" />
                     )}
                 </button>
             </div>
 
             {isOpen && (
                 <div
-                    className="md:hidden max-w-6xl mx-auto mt-2 glass-panel
-                        rounded-2xl p-4 flex flex-col gap-3"
+                    className="md:hidden max-w-6xl mx-auto mt-2 portal-window
+                        p-4 flex flex-col gap-2"
                 >
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
                             onClick={() => setIsOpen(false)}
-                            className="text-slate-300 hover:text-white
-                                font-medium py-1 transition-colors"
+                            className="text-slate-800 hover:text-blue-700
+                                font-medium py-1.5 px-2 rounded
+                                hover:bg-slate-100 transition-colors"
                         >
                             {link.name}
                         </a>
@@ -100,9 +112,9 @@ export default function Navbar() {
                         href="https://github.com/Ernesto776"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="glass-pill px-3 py-2 rounded-xl
-                            flex items-center justify-center gap-2 text-sm
-                            text-slate-200"
+                        className="bevel-btn px-3 py-2 rounded text-xs
+                            font-mono font-semibold flex items-center
+                            justify-center gap-2 mt-1"
                     >
                         <GithubIcon className="w-4 h-4" />
                         <span>GitHub Profile</span>
