@@ -187,17 +187,23 @@ export const PROJECTS = [
     },
     {
         id: 'portfolio-v1',
-        title: 'Glassmorphic Developer Portfolio',
+        title: 'Dev Portal Portfolio',
         description:
-            'A responsive developer portfolio built with React, Vite, ' +
-            'and Tailwind CSS featuring frosted-glass components, ' +
-            'automated Vitest suites, and GitHub Actions CI/CD deployment.',
+            'A responsive developer portal portfolio built with React, ' +
+            'Vite, and Tailwind CSS featuring windowed chrome frames, ' +
+            'multi-page demo launchers, Vitest suites, and cross-repo ' +
+            'GitHub Actions CI/CD.',
         category: 'web',
         tags: ['React', 'Vite', 'Tailwind CSS', 'GitHub Actions', 'Vitest'],
         highlights: [
-            'Glassmorphic UI design tokens with multi-color ambient glows.',
-            'Automated CI/CD pipeline building and publishing to GitHub Pages.',
-            'Decoupled data architecture with 100% Vitest test coverage.'
+            'light-chrome window UI with 1px grid backdrop and ' +
+                'tactile beveled controls.',
+            'Multi-page Vite build & dev middleware serving live ' +
+                'cross-repo browser demos.',
+            'Cross-repo GitHub Actions CI/CD syncing upstream main ' +
+                'branches to GitHub Pages.',
+            'Decoupled project data registry verified with Vitest unit ' +
+                'and integration suites.'
         ],
         demoUrl: 'https://ernesto776.github.io',
         githubUrl: 'https://github.com/Ernesto776/Ernesto776.github.io',

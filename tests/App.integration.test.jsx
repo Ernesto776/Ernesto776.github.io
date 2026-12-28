@@ -100,8 +100,9 @@ describe('Portfolio App Integration', () => {
         render(<App />);
 
         expect(screen.getByText('C:\\Ernesto\\about.txt')).toBeInTheDocument();
-        expect(
-            screen.getByText('galianaernesto@gmail.com')
-        ).toBeInTheDocument();
+        expect(screen.getByLabelText('Email Contact')).toHaveAttribute(
+            'href',
+            'mailto:galianaernesto@gmail.com'
+        );
     });
 });
