@@ -105,4 +105,33 @@ describe('Portfolio App Integration', () => {
             'mailto:galianaernesto@gmail.com'
         );
     });
+
+    it('expands one card highlights without stretching sibling cards', () => {
+        const { container } = render(<App />);
+
+        const grid = container.querySelector('#projects .grid');
+        expect(grid).toHaveClass('items-start');
+
+        const articles = container.querySelectorAll('#projects article');
+        expect(articles.length).toBeGreaterThan(1);
+        articles.forEach((article) => {
+            expect(article).not.toHaveClass('h-full');
+        });
+
+        const toggleButtons = screen.getAllByText(
+            'View Architecture & Highlights'
+        );
+        expect(toggleButtons.length).toBeGreaterThan(1);
+
+        fireEvent.click(toggleButtons[0]);
+
+        expect(toggleButtons[0].closest('button')).toHaveAttribute(
+            'aria-expanded',
+            'true'
+        );
+        expect(toggleButtons[1].closest('button')).toHaveAttribute(
+            'aria-expanded',
+            'false'
+        );
+    });
 });

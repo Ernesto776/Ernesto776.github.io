@@ -95,7 +95,7 @@ export default function ProjectCard({ project }) {
     };
 
     return (
-        <article className="h-full flex">
+        <article className="flex">
             <PortalWindow
                 titlePath={`proj://${id}`}
                 rightLabel={stats || 'Project'}
