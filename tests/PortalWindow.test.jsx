@@ -1,5 +1,5 @@
 /*
- * Unit tests for PortalWindow chrome component.
+ * Unit tests for PortalWindow Frutiger Aero chrome component.
  */
 import React from 'react';
 import { describe, it, expect } from 'vitest';
@@ -19,15 +19,29 @@ describe('PortalWindow Component', () => {
         expect(screen.getByText('Window body')).toBeInTheDocument();
     });
 
-    it('applies active titlebar class when active is true', () => {
+    it('maps active prop to sky Aero bar and renders jewel orb', () => {
         const { container } = render(
             <PortalWindow titlePath="ernesto://active" active={true}>
                 <span>Content</span>
             </PortalWindow>
         );
 
-        expect(
-            container.querySelector('.portal-titlebar-active')
-        ).toBeInTheDocument();
+        expect(container.querySelector('.aero-bar-sky')).toBeInTheDocument();
+        expect(container.querySelector('.aero-jewel')).toBeInTheDocument();
+    });
+
+    it('applies explicit Frutiger Aero tone classes', () => {
+        const tones = ['sky', 'aqua', 'emerald', 'amber', 'ice'];
+
+        tones.forEach((tone) => {
+            const { container } = render(
+                <PortalWindow titlePath={`dir://${tone}`} tone={tone}>
+                    <span>{tone}</span>
+                </PortalWindow>
+            );
+            expect(
+                container.querySelector(`.aero-bar-${tone}`)
+            ).toBeInTheDocument();
+        });
     });
 });

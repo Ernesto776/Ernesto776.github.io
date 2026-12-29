@@ -21,6 +21,7 @@ const DEMO_LAUNCHERS = {
     game: {
         icon: Gamepad2,
         defaultLabel: 'Play Game',
+        headerTone: 'amber',
         buttonClass:
             'flex-1 py-2 px-3 rounded bevel-btn bevel-btn-amber text-xs ' +
             'font-semibold flex items-center justify-center gap-1.5'
@@ -28,6 +29,7 @@ const DEMO_LAUNCHERS = {
     interactive: {
         icon: FileCheck2,
         defaultLabel: 'Try Interactive Demo',
+        headerTone: 'sky',
         buttonClass:
             'flex-1 py-2 px-3 rounded bevel-btn bevel-btn-primary text-xs ' +
             'font-semibold flex items-center justify-center gap-1.5'
@@ -35,6 +37,7 @@ const DEMO_LAUNCHERS = {
     external: {
         icon: Globe,
         defaultLabel: 'Launch Live App',
+        headerTone: 'emerald',
         buttonClass:
             'flex-1 py-2 px-3 rounded bevel-btn bevel-btn-emerald text-xs ' +
             'font-semibold flex items-center justify-center gap-1.5'
@@ -67,6 +70,7 @@ export default function ProjectCard({ project }) {
 
     const launcher = DEMO_LAUNCHERS[demoType];
     const LauncherIcon = launcher ? launcher.icon : null;
+    const headerTone = launcher ? launcher.headerTone : 'ice';
     const actionLabel =
         demoLabel || (launcher ? launcher.defaultLabel : 'Explore Repo');
     const primaryLinkClass = launcher
@@ -95,6 +99,7 @@ export default function ProjectCard({ project }) {
             <PortalWindow
                 titlePath={`proj://${id}`}
                 rightLabel={stats || 'Project'}
+                tone={headerTone}
                 className="portal-window-hover w-full flex flex-col"
                 bodyClassName="p-5 flex flex-col justify-between flex-1"
             >

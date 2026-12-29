@@ -47,17 +47,95 @@ h4 {
     box-shadow: 6px 6px 0 #94a3b8;
 }
 
-/* Window titlebars: neutral chrome and active cobalt bar */
-.portal-titlebar {
-    background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+/* Frutiger Aero split-horizon glossy section titlebars */
+.aero-bar {
+    position: relative;
     border-bottom: 1px solid #94a3b8;
-    color: #1e293b;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.18);
 }
 
-.portal-titlebar-active {
-    background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);
-    border-bottom: 1px solid #1e3a8a;
+.aero-bar-sky {
+    background: linear-gradient(
+        180deg,
+        #7dd3fc 0%,
+        #38bdf8 49%,
+        #0284c7 50%,
+        #0369a1 100%
+    );
+    border-bottom-color: #075985;
     color: #ffffff;
+    text-shadow: 0 1px 2px rgba(7, 41, 78, 0.55);
+}
+
+.aero-bar-aqua {
+    background: linear-gradient(
+        180deg,
+        #67e8f9 0%,
+        #22d3ee 49%,
+        #0891b2 50%,
+        #0e7490 100%
+    );
+    border-bottom-color: #155e75;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(8, 51, 68, 0.55);
+}
+
+.aero-bar-emerald {
+    background: linear-gradient(
+        180deg,
+        #6ee7b7 0%,
+        #34d399 49%,
+        #059669 50%,
+        #047857 100%
+    );
+    border-bottom-color: #065f46;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(2, 44, 34, 0.55);
+}
+
+.aero-bar-amber {
+    background: linear-gradient(
+        180deg,
+        #fde68a 0%,
+        #fbbf24 49%,
+        #d97706 50%,
+        #b45309 100%
+    );
+    border-bottom-color: #92400e;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(69, 26, 3, 0.55);
+}
+
+.aero-bar-ice {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #e0f2fe 49%,
+        #bae6fd 50%,
+        #e0f2fe 100%
+    );
+    backdrop-filter: blur(8px);
+    border-bottom-color: #7dd3fc;
+    color: #0f172a;
+}
+
+.aero-jewel {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 23, 42, 0.35);
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.9),
+        0 1px 2px rgba(15, 23, 42, 0.3);
+}
+
+.aero-pill {
+    border-radius: 9999px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 /* Monospace tag chips and directory badges */
