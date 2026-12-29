@@ -101,4 +101,55 @@ describe('Portfolio App Integration', () => {
 
         expect(screen.getByText('C:\\Ernesto\\about.txt')).toBeInTheDocument();
     });
+
+    it('expands one card highlights without stretching sibling cards', () => {
+        const { container } = render(<App />);
+
+        const grid = container.querySelector('#projects .grid');
+        expect(grid).toHaveClass('items-start');
+
+        const articles = container.querySelectorAll('#projects article');
+        expect(articles.length).toBeGreaterThan(1);
+        articles.forEach((article) => {
+            expect(article).not.toHaveClass('h-full');
+        });
+
+        const toggleButtons = screen.getAllByText(
+            'View Architecture & Highlights'
+        );
+        expect(toggleButtons.length).toBeGreaterThan(1);
+
+        fireEvent.click(toggleButtons[0]);
+
+        expect(toggleButtons[0].closest('button')).toHaveAttribute(
+            'aria-expanded',
+            'true'
+        );
+        expect(toggleButtons[1].closest('button')).toHaveAttribute(
+            'aria-expanded',
+            'false'
+        );
+    });
+
+    it('renders only the GitHub link on the Dev Portal Portfolio card', () => {
+        render(<App />);
+
+        const portfolioHeading = screen.getByText('Dev Portal Portfolio');
+        const portfolioCard = portfolioHeading.closest('article');
+        expect(portfolioCard).not.toBeNull();
+
+        const cardLinks = portfolioCard.querySelectorAll('a');
+        expect(cardLinks).toHaveLength(1);
+
+        const codeLink = cardLinks[0];
+        expect(codeLink).toHaveAttribute(
+            'href',
+            'https://github.com/Ernesto776/Ernesto776.github.io'
+        );
+        expect(codeLink).toHaveClass('flex-1', 'justify-center');
+        expect(codeLink.textContent).toContain('Review the Code');
+        expect(
+            screen.queryByText('Explore Repo')
+        ).not.toBeInTheDocument();
+    });
 });

@@ -76,6 +76,12 @@ export default function ProjectCard({ project }) {
     const primaryLinkClass = launcher
         ? launcher.buttonClass
         : DEFAULT_LINK_CLASS;
+    const githubLinkClass =
+        'bevel-btn py-2 px-3 rounded text-xs font-mono font-semibold ' +
+        'flex items-center gap-1.5' +
+        (demoUrl ? '' : ' flex-1 justify-center');
+    const githubLabel = project.githubLabel ||
+        (demoUrl ? 'Code' : 'Review the Code');
 
     // Toggles visibility of the architecture highlights specification panel
     const toggleHighlights = () => {
@@ -95,7 +101,7 @@ export default function ProjectCard({ project }) {
     };
 
     return (
-        <article className="h-full flex">
+        <article className="flex">
             <PortalWindow
                 titlePath={`proj://${id}`}
                 rightLabel={stats || 'Project'}
@@ -220,13 +226,11 @@ export default function ProjectCard({ project }) {
                                 href={githubUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="bevel-btn py-2 px-3 rounded text-xs
-                                    font-mono font-semibold flex items-center
-                                    gap-1.5"
+                                className={githubLinkClass}
                                 aria-label={`Source code for ${title}`}
                             >
                                 <GithubIcon className="w-3.5 h-3.5" />
-                                <span>Code</span>
+                                <span>{githubLabel}</span>
                             </a>
                         )}
                     </div>
