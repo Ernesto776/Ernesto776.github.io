@@ -79,7 +79,7 @@ export const PROJECTS = [
         id: 'microsoft-grammar-spellcheck',
         title: 'Microsoft Word Grammar and Context Add-On',
         description:
-            'An Microsoft Word taskpane copilot built with ' +
+            'A Microsoft Word taskpane copilot built with ' +
             'React, Fluent UI, and Office.js, backed by a FastAPI backend. ' +
             'Features live in-document cursor navigation, one-click text ' +
             'replacements, APA/MLA citation preservation, and vocabulary ' +
@@ -91,22 +91,20 @@ export const PROJECTS = [
             'Office.js',
             'Fluent UI',
             'FastAPI',
-            'Python'
+            'Python',
+            'Docker'
         ],
         highlights: [
             'Interactive browser showcase synced directly from the main ' +
                 'branch via CI/CD with offline sample essays.',
             'Deep Word.js document integration: reads active document text, ' +
-                'intelligently fuzzy-matches sentences, and replaces text ' +
-                'in-place.',
-            'Multi-engine analysis facade: pairs LanguageTool with custom ' +
-                'syntax rules and academic citation filters to protect ' +
-                'APA/MLA references.',
-            'Dynamic DocumentLexicon profiler: scores candidate suggestions ' +
-                'using Damerau-Levenshtein distance and document vocabulary ' +
-                'context.',
-            'Benchmark-backed reliability: validated with automated essay ' +
-                'evaluation suites for true-positive recall and precision.'
+                'auto-locates sentences, and replaces text in-place.',
+            'Multi-engine analysis facade: pairs LanguageTool and ' +
+                'pyspellchecker with custom syntax rules and citation filters.',
+            'Dynamic DocumentLexicon & TranspositionMatcher profiler: ' +
+                'ranks suggestions using Damerau-Levenshtein distance.',
+            'Dockerized FastAPI backend with optional stateless BYO-AI ' +
+                'relay (Ollama, Gemini, Claude, OpenAI) and SSRF guards.'
         ],
         demoUrl: WRITING_ASSISTANT_CONFIG.playerUrl,
         demoLabel: 'Try Interactive Demo',
@@ -175,7 +173,8 @@ export const PROJECTS = [
                 'from the main branch via CI/CD.',
             'Targeting modern Android SDK 34 with 64-bit arm64 and x64 support.',
             'Native cross-platform compilation via Lime and Haxe C++ toolchains.',
-            'Full asset mapping, orientation management, and 60 FPS vsync.'
+            'Adaptive viewport, score persistence, animated respawn logo, ' +
+                'and 20+ Haxe test suites.'
         ],
         demoUrl: TRY_HARDER_CONFIG.playerUrl,
         demoLabel: 'Play Game',
@@ -220,6 +219,7 @@ export const SKILL_CATEGORIES = [
             'TypeScript',
             'JavaScript',
             'Haxe',
+            'C++',
             'SQL',
             'HTML5 & CSS3'
         ]
@@ -232,8 +232,13 @@ export const SKILL_CATEGORIES = [
             'Office.js',
             'Fluent UI',
             'Streamlit',
+            'Pandas',
+            'Plotly',
+            'BeautifulSoup4',
+            'LanguageTool',
             'HaxeFlixel',
             'OpenFL',
+            'Lime',
             'Tailwind CSS'
         ]
     },
@@ -242,7 +247,11 @@ export const SKILL_CATEGORIES = [
         skills: [
             'PostgreSQL',
             'GitHub Actions (CI/CD)',
+            'GitHub Pages',
+            'Streamlit Cloud',
             'Render',
+            'Android SDK / NDK',
+            'Webpack',
             'Git',
             'Vite',
             'Docker',

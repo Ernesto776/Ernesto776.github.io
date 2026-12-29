@@ -37,7 +37,7 @@ describe('projectsData Integrity', () => {
         });
     });
 
-    it('ensures each skill category has title and non-empty skills array', () => {
+    it('ensures each skill category has title and non-empty list', () => {
         SKILL_CATEGORIES.forEach((cat) => {
             expect(cat.title).toBeTruthy();
             expect(Array.isArray(cat.skills)).toBe(true);
@@ -118,5 +118,31 @@ describe('projectsData Integrity', () => {
         expect(
             portfolio.highlights.some((h) => /glassmorphic/i.test(h))
         ).toBe(false);
+    });
+
+    it('includes updated featured repository stack without duplicates', () => {
+        const allSkills = SKILL_CATEGORIES.flatMap((cat) => cat.skills);
+        const expected = [
+            'C++',
+            'Lime',
+            'Pandas',
+            'Plotly',
+            'BeautifulSoup4',
+            'LanguageTool',
+            'Webpack',
+            'Streamlit Cloud',
+            'GitHub Pages',
+            'Android SDK / NDK',
+            'Docker'
+        ];
+
+        expected.forEach((skill) => {
+            expect(allSkills).toContain(skill);
+        });
+
+        SKILL_CATEGORIES.forEach((cat) => {
+            const unique = new Set(cat.skills);
+            expect(unique.size).toBe(cat.skills.length);
+        });
     });
 });
