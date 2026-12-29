@@ -89,6 +89,32 @@ describe('ProjectCard Component', () => {
             'href',
             'https://github.com/example/repo'
         );
+        expect(codeLink).not.toHaveClass('flex-1');
+    });
+
+    it('renders full-width GitHub link when demoUrl is omitted', () => {
+        const repoOnlyProject = {
+            ...mockProject,
+            id: 'portfolio-test',
+            title: 'Dev Portal Portfolio',
+            demoUrl: undefined
+        };
+
+        render(<ProjectCard project={repoOnlyProject} />);
+
+        expect(screen.queryByText('Explore Repo')).not.toBeInTheDocument();
+
+        const links = screen.getAllByRole('link');
+        expect(links).toHaveLength(1);
+
+        const codeLink = screen.getByLabelText(
+            'Source code for Dev Portal Portfolio'
+        );
+        expect(codeLink).toHaveAttribute(
+            'href',
+            'https://github.com/example/repo'
+        );
+        expect(codeLink).toHaveClass('flex-1', 'justify-center');
     });
 
     it('renders Play Game CTA and opens a new window for game demos', () => {
@@ -183,5 +209,22 @@ describe('ProjectCard Component', () => {
             expect.stringContaining('width=1280,height=840')
         );
         expect(mockPopup.focus).toHaveBeenCalledTimes(1);
+    });
+
+    it('renders Review the Code when demoUrl is omitted', () => {
+        const codeOnlyProject = {
+            ...mockProject,
+            id: 'code-only-test',
+            demoUrl: undefined
+        };
+
+        render(<ProjectCard project={codeOnlyProject} />);
+        const codeLink = screen.getByText('Review the Code').closest('a');
+
+        expect(codeLink).toHaveAttribute(
+            'href',
+            'https://github.com/example/repo'
+        );
+        expect(codeLink).toHaveClass('flex-1', 'justify-center');
     });
 });

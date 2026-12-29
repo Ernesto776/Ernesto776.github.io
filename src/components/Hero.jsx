@@ -6,10 +6,10 @@ import { ArrowRight, Code2, Mail, User } from 'lucide-react';
 import PortalWindow from './PortalWindow';
 
 const PROFILE_SPECS = [
-    { label: 'Handle', value: 'Ernesto776' },
-    { label: 'Focus', value: 'Web Apps · Automation · Game Ports' },
+    { label: 'Developer', value: 'Ernesto776' },
+    { label: 'Focus', value: 'Web Apps · Automation · Game Restoration' },
     { label: 'Live Demos', value: '3 Browser-Playable Projects' },
-    { label: 'Building', value: 'Word Add-In, Scraper, Try Harder' }
+    { label: 'Building', value: 'Word Add-In, Web Scraper, Try Harder Game' }
 ];
 
 // Renders the welcome window and developer system specs window
@@ -55,11 +55,11 @@ export default function Hero() {
                                 className="mt-4 text-base text-slate-700
                                     leading-relaxed max-w-xl"
                             >
-                                I&apos;m Ernesto — I build practical developer
-                                tools, full-stack web apps, and cross-platform
-                                game restorations. Every featured project below
-                                has source code and an interactive demo you can
-                                launch directly from your browser.
+                                I&apos;m Ernesto, I built a practical developer
+                                tool, full-stack web app, and restored a game
+                                to be cross-platform. Every featured project below
+                                has their source code and an interactive demo 
+                                that can be launched directly from your browser.
                             </p>
                         </div>
 

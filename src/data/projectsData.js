@@ -204,7 +204,6 @@ export const PROJECTS = [
             'Decoupled project data registry verified with Vitest unit ' +
                 'and integration suites.'
         ],
-        demoUrl: 'https://ernesto776.github.io',
         githubUrl: 'https://github.com/Ernesto776/Ernesto776.github.io',
         featured: false,
         stats: 'Live on GitHub Pages'

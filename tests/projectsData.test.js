@@ -114,6 +114,9 @@ describe('projectsData Integrity', () => {
         );
         expect(portfolio).toBeDefined();
         expect(portfolio.title).toBe('Dev Portal Portfolio');
+        expect(portfolio.githubUrl).toBe(
+            'https://github.com/Ernesto776/Ernesto776.github.io'
+        );
         expect(portfolio.description).not.toMatch(/glass/i);
         expect(
             portfolio.highlights.some((h) => /glassmorphic/i.test(h))

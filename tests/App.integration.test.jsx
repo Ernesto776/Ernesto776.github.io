@@ -134,4 +134,26 @@ describe('Portfolio App Integration', () => {
             'false'
         );
     });
+
+    it('renders only the GitHub link on the Dev Portal Portfolio card', () => {
+        render(<App />);
+
+        const portfolioHeading = screen.getByText('Dev Portal Portfolio');
+        const portfolioCard = portfolioHeading.closest('article');
+        expect(portfolioCard).not.toBeNull();
+
+        const cardLinks = portfolioCard.querySelectorAll('a');
+        expect(cardLinks).toHaveLength(1);
+
+        const codeLink = cardLinks[0];
+        expect(codeLink).toHaveAttribute(
+            'href',
+            'https://github.com/Ernesto776/Ernesto776.github.io'
+        );
+        expect(codeLink).toHaveClass('flex-1', 'justify-center');
+        expect(codeLink.textContent).toContain('Review the Code');
+        expect(
+            screen.queryByText('Explore Repo')
+        ).not.toBeInTheDocument();
+    });
 });
