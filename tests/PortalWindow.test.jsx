@@ -30,16 +30,4 @@ describe('PortalWindow Component', () => {
             container.querySelector('.portal-titlebar-active')
         ).toBeInTheDocument();
     });
-
-    it('hides decorative controls when showControls is false', () => {
-        const { container } = render(
-            <PortalWindow titlePath="dir://stack" showControls={false}>
-                <span>Stack</span>
-            </PortalWindow>
-        );
-
-        expect(
-            container.querySelector('.portal-chrome-pip')
-        ).not.toBeInTheDocument();
-    });
 });

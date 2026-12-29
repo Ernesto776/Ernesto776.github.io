@@ -95,7 +95,6 @@ export default function ProjectCard({ project }) {
             <PortalWindow
                 titlePath={`proj://${id}`}
                 rightLabel={stats || 'Project'}
-                showControls={false}
                 className="portal-window-hover w-full flex flex-col"
                 bodyClassName="p-5 flex flex-col justify-between flex-1"
             >

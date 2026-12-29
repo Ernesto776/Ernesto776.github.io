@@ -44,7 +44,6 @@ export default function SkillsSection() {
                         key={category.title}
                         titlePath={toDirPath(category.title)}
                         rightLabel={`${category.skills.length} ITEMS`}
-                        showControls={false}
                         className="portal-window-hover"
                     >
                         <h3

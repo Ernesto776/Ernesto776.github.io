@@ -60,22 +60,6 @@ h4 {
     color: #ffffff;
 }
 
-/* Decorative 2000s square window control pip */
-.portal-chrome-pip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    font-size: 10px;
-    line-height: 1;
-    border-radius: 2px;
-    border: 1px solid rgba(15, 23, 42, 0.28);
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    color: #334155;
-    font-family: 'JetBrains Mono', monospace;
-}
-
 /* Monospace tag chips and directory badges */
 .portal-chip {
     background: #f1f5f9;
