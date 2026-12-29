@@ -19,6 +19,7 @@ export default function Footer() {
             <PortalWindow
                 titlePath="net://contact/ernesto.eml"
                 rightLabel="CONTACT"
+                tone="aqua"
                 bodyClassName="p-6"
             >
                 <div

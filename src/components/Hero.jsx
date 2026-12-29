@@ -26,7 +26,7 @@ export default function Hero() {
                     <PortalWindow
                         titlePath="ernesto://home/welcome.html"
                         rightLabel="DEV PORTAL"
-                        active={true}
+                        tone="sky"
                         className="w-full flex flex-col"
                         bodyClassName="p-6 sm:p-8 flex flex-col
                             justify-between flex-1"
@@ -95,6 +95,7 @@ export default function Hero() {
                         id="about"
                         titlePath="C:\Ernesto\about.txt"
                         rightLabel="SYS INFO"
+                        tone="aqua"
                         className="w-full flex flex-col"
                         bodyClassName="p-5 sm:p-6 flex flex-col
                             justify-between flex-1"

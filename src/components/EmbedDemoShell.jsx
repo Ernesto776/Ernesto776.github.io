@@ -153,7 +153,7 @@ export default function EmbedDemoShell({
                     className="max-w-7xl mx-auto portal-window overflow-hidden"
                 >
                     <div
-                        className="portal-titlebar-active px-4 py-2 flex
+                        className="aero-bar aero-bar-sky px-4 py-2 flex
                             flex-wrap items-center justify-between gap-3"
                     >
                         <div className="flex items-center gap-2.5">
@@ -169,9 +169,9 @@ export default function EmbedDemoShell({
                                 {config.title}
                             </h1>
                             <span
-                                className="font-mono text-[11px] px-2 py-0.5
-                                    rounded-sm bg-blue-950/50 border
-                                    border-blue-200/30 text-blue-100"
+                                className="aero-pill font-mono text-[11px]
+                                    px-2.5 py-0.5 border bg-sky-950/35
+                                    border-white/40 text-white"
                             >
                                 {badgeText}
                             </span>
