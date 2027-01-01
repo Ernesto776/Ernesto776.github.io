@@ -97,7 +97,7 @@ jobs:
       - name: Build Try Harder HTML5
         if: steps.try_harder_auth.outputs.enabled == 'true'
         working-directory: .external/try-harder
-        run: haxelib run lime build html5
+        run: haxelib run lime build Project.xml html5
 
       - name: Bundle Try Harder HTML5 into dist
         if: steps.try_harder_auth.outputs.enabled == 'true'
