@@ -24,7 +24,7 @@ export default function Hero() {
             >
                 <div className="lg:col-span-7 flex">
                     <PortalWindow
-                        titlePath="ernesto://home/welcome.html"
+                        titlePath="Ernesto://home/welcome.html"
                         rightLabel="DEV PORTAL"
                         tone="sky"
                         className="w-full flex flex-col"
@@ -45,10 +45,7 @@ export default function Hero() {
                                 className="text-3xl sm:text-5xl font-bold
                                     tracking-tight text-slate-900 leading-tight"
                             >
-                                Software projects, tools, &amp;{' '}
-                                <span className="text-blue-700">
-                                    restored games.
-                                </span>
+                                Software projects, tools, &amp;{' '} restored games.
                             </h1>
 
                             <p

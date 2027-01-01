@@ -36,7 +36,7 @@ export default function ProjectShowcase() {
                                 text-xs font-semibold text-blue-700 mb-1"
                         >
                             <FolderOpen className="w-4 h-4" />
-                            <span>DIRECTORY // /PROJECTS</span>
+                            <span>DIRECTORY // PROJECTS</span>
                         </div>
                         <h2
                             className="text-2xl sm:text-3xl font-bold

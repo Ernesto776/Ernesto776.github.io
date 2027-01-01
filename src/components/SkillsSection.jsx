@@ -27,7 +27,7 @@ export default function SkillsSection() {
                         font-semibold text-blue-700 mb-1"
                 >
                     <Cpu className="w-4 h-4" />
-                    <span>SYSTEM // /TECH-STACK</span>
+                    <span>SYSTEM // TECH-STACK</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
                     Skills &amp; Tech Stack
